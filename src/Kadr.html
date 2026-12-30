@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Кадр · Просмотр фотографий</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23ffcf68'/%3E%3Cpath d='M6 27l9-13 6 8 4-5 6 10Z' fill='%231a1a1a'/%3E%3Ccircle cx='24' cy='10' r='3' fill='%231a1a1a'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--accent:#ffd06d;--ink:#f6f5f2;--grey:#acaeb5;--line:#ffffff1a;--bg:#141518;--bar:#191a1d;--muted:#24252a;--edge:clamp(16px,2.4vw,36px)}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;height:100vh;height:100dvh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+button{color:inherit;cursor:pointer;border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;font:inherit;font-weight:500;min-height:40px;padding:0 12px;border-radius:10px;transition:background .16s,color .16s,opacity .16s;flex-shrink:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:hover{background:#ffffff10;color:white}
+button:active{background:#ffffff20}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:disabled{opacity:.34;cursor:default}
+svg{display:block;flex-shrink:0}
+.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#defs{position:absolute;height:0;width:0;pointer-events:none}
+header,.brand,.row,.tools,.mode,.hotkeys,.caption,.short,.foot,.privacy{display:flex;align-items:center}
+header{height:74px;padding:0 var(--edge);gap:20px;justify-content:space-between;flex:none;position:relative;z-index:2}
+.brand{font-size:23px;font-weight:680;letter-spacing:-.7px;gap:10px;line-height:1}
+.logo{width:35px;height:35px;color:var(--accent)}
+.tools{gap:4px;justify-content:flex-end;color:#d4d5da}
+.icon{width:40px;padding:0;min-height:40px}
+.helpButton{font-size:14px}
+#helpBtn .i{width:23px}
+#home{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;background:radial-gradient(ellipse 42% 60% at 50% 34%,#29282c88,transparent)}
+.landing{margin:auto 0;text-align:center;padding:24px 18px 34px;width:min(100%,760px);display:flex;flex-direction:column;align-items:center}
+.landscape{width:clamp(255px,min(53vh,74vw),424px);height:auto;overflow:visible;margin:0 0 clamp(16px,3.8vh,38px)}
+h1{font-size:clamp(27px,4.1vw,43px);line-height:1.14;font-weight:650;letter-spacing:-.038em;margin:0}
+.sub{color:#bec0c8;font-size:clamp(15px,1.65vw,18px);margin:14px 0 28px;letter-spacing:-.01em}
+.primary{min-height:55px;padding:0 28px;border-radius:14px;background:var(--accent);color:#281d08;font-size:17px;font-weight:650;gap:11px}
+.primary:hover{background:#ffde95;color:#201400}
+.primary:active{background:#f6bf55}
+.primary .i{width:23px;height:23px;stroke-width:1.9}
+.privacy{font-size:13px;color:var(--grey);gap:7px;justify-content:center;margin:18px 0 0}
+.privacy .i{height:15px;width:15px}
+.foot{flex:none;padding:17px var(--edge) 25px;justify-content:center}
+.hotkeys{justify-content:center;gap:clamp(14px,3vw,44px);color:var(--grey);font-size:14px}
+.short{gap:6px;white-space:nowrap}
+kbd{font:500 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;min-width:26px;height:25px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #ffffff20;background:#ffffff0b;border-radius:6px;color:#dcdee4}
+kbd:last-of-type{margin-right:4px}
+kbd .i{width:14px;height:14px}
+#resume{max-width:100%;margin-top:20px;gap:2px;justify-content:center;background:#ffffff09;border-radius:12px;padding:2px}
+#again{min-width:0;flex-shrink:1;max-width:375px;color:var(--accent);font-size:14px}
+.cut{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#againName{max-width:190px}
+#forget{color:#b3b4ba;width:36px}
+#forget .i{width:16px}
+body.viewing header{background:var(--bar);border-bottom:1px solid var(--line);height:52px;padding:0 18px;gap:12px}
+body.viewing{background:#0c0d0f}
+body.viewing .brand{display:none}
+body.viewing .helpLabel{display:none}
+#folder{min-width:0;flex:1;gap:5px}
+#openMore{max-width:100%;flex-shrink:1;min-width:0;font-size:15px;font-weight:570}
+#openMore .i:first-child{color:var(--accent)}
+#openMore .more{width:16px;color:var(--grey)}
+body.viewing .tools{flex:1}
+.mode{padding:4px;gap:2px;background:#0e0f12;border:1px solid #ffffff10;border-radius:13px}
+.mode button{min-height:34px;border-radius:9px;font-size:14px;gap:7px;color:#c0c2c9}
+.mode button[aria-pressed=true]{color:var(--accent);background:#333336;box-shadow:0 1px 5px #0004}
+.mode .i{width:18px;height:18px}
+#viewer{min-height:0;flex:1;display:flex;flex-direction:column}
+#stage{flex:1;min-height:0;position:relative;overflow:hidden;isolation:isolate;touch-action:none}
+#photo{position:absolute;top:50%;left:50%;margin:0;display:block;max-width:none;transform-origin:50% 50%;-webkit-user-drag:none;cursor:zoom-in}
+#stage.big #photo{cursor:grab}
+#stage.big.drag #photo{cursor:grabbing}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:1px solid #ffffff35;background:#222428b8;color:#fff;box-shadow:0 2px 12px #0003;z-index:2}
+.nav .i{height:29px;width:29px;stroke-width:2}
+.nav:hover{background:var(--accent);color:#181511;border-color:transparent}
+.nav:active{background:#f7b536}
+#prev{left:var(--edge)}
+#next{right:var(--edge)}
+#message{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(430px,65%);text-align:center;line-height:1.6;color:#c8c9cd;pointer-events:none}
+#message p{margin:5px 0}
+#message strong{display:block;font-size:20px;color:var(--ink)}
+.bar{background:var(--bar);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.caption{height:44px;padding:0 20px;gap:14px}
+.caption .row{gap:5px}
+.caption .i{width:19px;height:19px}
+#titleBox{min-width:0;flex:1;gap:16px}
+#counter{font-size:14px;white-space:nowrap;color:var(--accent);font-variant-numeric:tabular-nums}
+#fileName{font-weight:550;font-size:15px;direction:ltr}
+#meta{font-size:13px;color:var(--grey);white-space:nowrap}
+#zoomTools{gap:2px;color:#d1d2d7}
+#scale{font-size:14px;padding:0 6px;min-width:64px;font-variant-numeric:tabular-nums}
+.divider{height:19px;width:1px;background:var(--line);margin:0 8px}
+#stripToggle[aria-pressed=true]{color:var(--accent)}
+#strip{display:flex;align-items:center;justify-content:center;gap:8px;overflow:hidden;height:68px;padding:1px 8px 3px}
+.thumb{height:64px;width:76px;padding:3px;overflow:hidden;border:2px solid transparent;border-radius:10px;position:relative;background:#ffffff04}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:5px;opacity:.73}
+.thumb:hover img,.thumb[aria-current=true] img{opacity:1}
+.thumb[aria-current=true]{border-color:var(--accent)}
+.thumb:focus-visible{outline-offset:0}
+.thumb.bad{color:var(--grey);font-size:13px}
+dialog:not([open]){display:none}dialog{background:#222327;color:var(--ink);border:1px solid #ffffff1f;border-radius:20px;box-shadow:0 32px 120px #0008;padding:22px 26px;width:min(440px,93vw);max-height:88vh;overflow:auto}
+dialog::backdrop{background:#0009;backdrop-filter:blur(7px)}
+dialog h2{margin:0;font-size:22px;font-weight:620;letter-spacing:-.03em}
+dialog .row{justify-content:space-between}
+dialog p{font-size:14px;color:#c2c3ca;margin:12px 0;line-height:1.55}
+.hint{font-size:14px;min-height:43px;border-bottom:1px solid var(--line)}
+.hint span:last-child{display:flex;gap:4px;align-items:center;color:#ddd}
+.hint kbd:last-child{margin:0}
+#veil{position:fixed;inset:10px;z-index:8;display:grid;place-items:center;pointer-events:none;border:2px dashed var(--accent);background:#1d1c1bed;backdrop-filter:blur(10px);border-radius:20px;color:var(--accent);font-size:24px;font-weight:550;text-align:center}
+#toast{position:fixed;bottom:clamp(42px,10vh,90px);left:50%;z-index:5;transform:translateX(-50%);background:#323338f9;color:#fff;border-radius:13px;padding:13px 20px;max-width:min(90%,560px);width:max-content;box-shadow:0 4px 28px #0006;text-align:center;font-size:15px;pointer-events:none;border:1px solid #ffffff15}
+#busy{position:fixed;top:0;left:0;right:0;height:3px;z-index:6;background:var(--accent)}
+@media(max-width:850px){
+body.viewing header{padding:0 10px;gap:6px}
+.mode button{padding:0 9px}
+.tools{gap:0}
+.caption{padding:0 12px;gap:6px}
+#meta{display:none}
+#titleBox{gap:10px}
+.nav{height:46px;width:46px}
+.nav .i{width:23px;height:23px}
+}
+@media(max-width:700px){
+header{height:62px;padding:0 14px}
+body.viewing header{flex-wrap:wrap;height:auto;gap:4px;padding:7px 8px 11px}
+.mode{order:3;flex:1 0 90%;margin:0 6px}
+.mode button{flex:1}
+body.viewing .tools{flex:0}
+#fileName,.helpLabel,.divider{display:none}
+#zoomTools button{width:34px}
+#scale{min-width:52px;font-size:13px}
+#strip{height:58px;padding-bottom:3px;gap:6px}
+.thumb{width:60px;height:54px}
+.foot .short:last-child{display:none}
+.hotkeys{font-size:13px}
+.landscape{width:min(78vw,340px)}
+.nav{height:42px;width:42px}
+:root{--edge:10px}
+#titleBox{justify-content:center}
+#counter{font-size:13px}
+.caption{height:50px;padding:0 5px}
+}
+@media(max-width:400px){#rotate{display:none}.landing{padding:14px}.hotkeys{gap:12px}.short{gap:4px}.primary{min-height:51px}}
+@media(max-height:570px){.foot,#strip,#stripToggle,.divider{display:none}header,body.viewing header{height:50px}.caption{height:44px}.landscape{width:min(36vh,200px);margin-bottom:10px}.landing{padding:10px}h1{font-size:26px}.sub{margin:7px 0 14px;font-size:15px}.primary{min-height:44px}.privacy{margin-top:9px}body.viewing header{flex-wrap:nowrap;padding:3px 6px}.mode{order:0;flex:0}.mode button{min-height:30px}.mode span{display:none}body.viewing .tools{flex:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#fileActions{gap:8px;flex-shrink:0;border-left:1px solid var(--line);padding-left:14px}
+#fileActions button{min-height:36px;font-size:14px;gap:7px;border-radius:9px;font-weight:600;white-space:nowrap}
+#download{background:var(--accent);color:#281d08}
+#download:hover:enabled{background:#ffdf9a}
+#trash{background:#ff908615;color:#ffaba2}
+#trash:hover:enabled{background:#ff857c2b;color:#ffc2bc}
+#fileActions .i{stroke-width:1.9;width:18px;height:18px}
+#toast{overflow-wrap:anywhere;max-height:55vh;overflow:hidden}
+@media(max-width:980px){#meta{display:none}#titleBox{gap:9px}#fileActions{padding-left:8px;gap:6px}#fileActions button{padding:0 9px}}
+@media(max-width:810px){#zoomTools{gap:0}#zoomTools .icon{width:34px}.divider{display:none}#scale{min-width:52px}.caption{padding:0 10px;gap:6px}}
+@media(max-width:700px){#fileActions{padding:0;border:0}#fileName{display:block}#titleBox{justify-content:flex-start}.caption{height:auto;min-height:50px;flex-wrap:wrap;padding:4px 10px}#zoomTools{order:3}#titleBox{flex-basis:100%}#viewer .caption{justify-content:space-between}}
+@media(max-width:475px){#fileActions{width:100%}#fileActions button{flex:1}#zoomTools{margin:auto}}
+@media(max-height:570px){#fileActions button{min-height:33px}}
+/* The stage owns the whole content area even while the controls are visible. */
+body.viewing header,body.viewing .bar{
+  position:fixed;left:0;right:0;z-index:3;
+  background:rgba(19,20,24,.82);color:white;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  transition:opacity .2s ease,transform .2s ease;
+}
+body.viewing header{top:0}
+body.viewing .bar{bottom:0}
+body.viewing #meta{color:#dedee4}
+body.viewing .tools,body.viewing #zoomTools{color:#f3f4f6}
+body.viewing #trash{background:rgba(67,21,24,.8);color:#ffc0bf}
+body.viewing #trash:hover:enabled{background:#713034;color:#fff}
+body.viewing.quiet header,body.viewing.quiet .bar{opacity:0;pointer-events:none}
+body.viewing.quiet header{transform:translateY(-8px)}
+body.viewing.quiet .bar{transform:translateY(8px)}
+body.viewing #toast{bottom:min(36vh,148px)}
+@media(max-height:570px){body.viewing #toast{bottom:78px}}
+@media(prefers-reduced-transparency:reduce){
+  body.viewing header,body.viewing .bar{background:#191a1d}
+}
+/* Slideshow controls keep a stable width when toggled. */
+#showTools{display:flex;align-items:center;gap:4px;margin-right:5px}
+#playShow{font-size:14px;font-weight:600;color:var(--accent);background:#ffd06d19;
+  gap:6px;min-height:36px;width:129px;padding:0 6px;white-space:nowrap}
+#playShow:hover{background:#ffd06d30}
+#playShow[aria-pressed=true]{color:#241b09;background:var(--accent)}
+#playShow .i{height:17px;width:17px;fill:currentColor;stroke:none}
+#delayBox{position:relative;display:flex;align-items:center}
+#delayBox .i{position:absolute;right:5px;width:15px;height:15px;pointer-events:none}
+#delay{-webkit-appearance:none;appearance:none;font:500 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#fafafa;background:#ffffff10;border:1px solid #ffffff24;border-radius:9px;
+  padding:0 20px 0 8px;height:36px;min-width:63px;cursor:pointer}
+#delay:hover{background:#ffffff20}
+#delay:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#delay option{background:#24252a;color:white}
+body.viewing #folder{min-width:82px}
+@media(min-width:701px) and (max-width:970px){
+  body.viewing .mode span{display:none}
+  body.viewing .mode button{min-width:40px}
+}
+@media(max-width:520px){#playShow{width:37px}#showLabel{display:none}}
+</style>
+</head>
+<body>
+<svg id="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 19V6a2 2 0 0 1 2-2h4l2.5 3H19a2 2 0 0 1 2 2v2"/><path d="M3 18.5 5 11h17l-2 7.5a2 2 0 0 1-2 1.5H5a2 2 0 0 1-2-1.5Z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5 4.7Q5 2.4 7 3.6L20 11Q21.7 12 20 13L7 20.4Q5 21.6 5 19.3Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></symbol>
+<symbol id="i-keys" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12h.1M8.5 12h.1M12 12h.1M15.5 12h.1M19 12h.1M8.5 15h7"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+<symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M20 15h-5v5M9 20v-5H4"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M4 12h16M10 6l-6 6 6 6"/></symbol>
+<symbol id="i-forward" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c5 0 7 12 12 12h4m-3-3 3 3-3 3M3 18h2c2 0 3-1.7 4.2-3.1m5.4-7.5C15.4 6.5 16 6 17 6h4m-3-3 3 3-3 3"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1" stroke-width="2.1"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M21 5v5h-5M21 10a9 9 0 1 0-.8 7"/></symbol>
+<symbol id="i-strip" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 14h20M9 14v6M15 14v6"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5.5 6l1 13a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7"/></symbol>
+</svg>
+<header id="topBar">
+ <div class="brand">
+  <svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="10" fill="currentColor"/><circle cx="23.5" cy="11.5" r="3.5" fill="#222123"/><path d="M5.5 25.6 14 12.8Q15.1 11.1 16.3 13L22 22l2.9-4q1-1.5 2 .1l4.3 7.5Q32 27 30 27H6.5q-2 0-1-1.4Z" fill="#222123"/></svg>
+  Кадр
+ </div>
+ <div id="folder" class="row" hidden><button id="openMore" title="Открыть другую папку (O)" aria-label="Открыть другую папку"><svg class="i"><use href="#i-folder"/></svg><span id="folderName" class="cut" dir="auto"></span><svg class="i more"><use href="#i-down"/></svg></button></div>
+ <div class="mode" id="modes" role="group" aria-label="Порядок фотографий" hidden>
+  <button id="ordered" aria-pressed="true" aria-label="По порядку" title="По имени файла (S)"><svg class="i"><use href="#i-list"/></svg><span>По порядку</span></button>
+  <button id="shuffled" aria-pressed="false" aria-label="Вразнобой" title="Перемешать без повторов (S)"><svg class="i"><use href="#i-shuffle"/></svg><span>Вразнобой</span></button>
+ </div>
+ <div class="tools">
+  <div id="showTools" role="group" aria-label="Слайд-шоу" hidden>
+   <button id="playShow" aria-label="Слайд-шоу" aria-pressed="false" aria-keyshortcuts="P" title="Запустить слайд-шоу (P)"><svg class="i" aria-hidden="true"><use id="showIcon" href="#i-play"/></svg><span id="showLabel">Слайд-шоу</span></button>
+   <label id="delayBox" title="Время показа каждого снимка">
+    <select id="delay" aria-label="Интервал слайд-шоу">
+     <option value="5" selected>5 с</option><option value="10">10 с</option><option value="15">15 с</option>
+    </select>
+    <svg class="i" aria-hidden="true"><use href="#i-down"/></svg>
+   </label>
+  </div>
+  <button id="helpBtn" class="helpButton" aria-label="Управление" title="Управление (?)"><svg class="i"><use href="#i-keys"/></svg><span class="helpLabel">Управление</span></button>
+  <button id="full" class="icon" title="На весь экран (F)" aria-label="На весь экран"><svg class="i"><use id="fullIcon" href="#i-full"/></svg></button>
+  <button id="close" class="icon" hidden title="Закрыть папку" aria-label="Закрыть папку"><svg class="i"><use href="#i-close"/></svg></button>
+ </div>
+</header>
+<main id="home">
+ <section class="landing">
+  <svg class="landscape" viewBox="0 0 448 225" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#635398"/><stop offset=".32" stop-color="#ce7b97"/><stop offset=".62" stop-color="#ffb57e"/><stop offset="1" stop-color="#ffe2a3"/></linearGradient>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#ffb17a"/><stop offset=".4" stop-color="#bd7492"/><stop offset="1" stop-color="#504375"/></linearGradient>
+    <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#83cbd6"/><stop offset="1" stop-color="#fee4ae"/></linearGradient>
+    <linearGradient id="gold" x2=".35" y2="1"><stop stop-color="#ec9565"/><stop offset="1" stop-color="#ffe4a0"/></linearGradient>
+    <clipPath id="window"><rect width="214" height="151" rx="6"/></clipPath>
+    <g id="tree"><path d="M0 0-5-1-2-5-5-4-1.6-10-4-9-1-14-2-14 0-21 2-14 1-14 4-9 2-10 5-4 2-5 5-1Z" fill="currentColor"/></g>
+    <filter id="shade" x="-.4" y="-.4" width="1.8" height="2.1"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#02030c" flood-opacity=".5"/></filter>
+   </defs>
+   <g transform="translate(24 56) rotate(-13 97 71) scale(.9)" filter="url(#shade)">
+    <rect x="-7" y="-7" width="228" height="165" rx="12" fill="#e1e2db"/>
+    <g clip-path="url(#window)">
+     <path fill="url(#mist)" d="M0 0h214v151H0z"/>
+     <path d="m0 90 23-25 7 3 26-40 15 13 9 2 24 31 63 3v74H0Z" fill="#67949c"/>
+     <path d="m28 68 28-40 16 15 7-1 16 20-23-8-7-8-6 10-6-4-9 12 3-13Z" fill="#f3f1e4"/>
+     <path d="m0 61 19 11 8 13 23 12 38-23 23 17v60H0" fill="#3f7b86"/>
+     <path d="M0 109q44-22 135-3v45H0" fill="#458997"/>
+     <path d="M4 125h34m10-13h12m-27 21h41m-4-15h25" stroke="#90c8c0"/>
+     <path d="m0 103 29 5 15 10-17 1 11 17 36 15H0Z" fill="#194b57"/>
+     <g color="#194b57"><use href="#tree" transform="translate(7 109) scale(2.4)"/><use href="#tree" transform="translate(18 110) scale(1.7)"/><use href="#tree" transform="translate(25 115) scale(1.2)"/><use href="#tree" x="32" y="116"/></g>
+    </g>
+   </g>
+   <g transform="translate(232 56) rotate(13 97 71) scale(.9)" filter="url(#shade)">
+    <rect x="-7" y="-7" width="228" height="165" rx="12" fill="#efe9d9"/>
+    <g clip-path="url(#window)">
+     <path d="M0 0h214v151H0Z" fill="url(#gold)"/>
+     <circle cx="171" cy="50" r="22" fill="#ffefb5"/>
+     <path d="M0 87Q50 36 112 74T214 62V151H0Z" fill="#d88255"/>
+     <path d="M0 82Q66 104 138 77T214 84V151H0Z" fill="#b75640"/>
+     <path d="M0 74Q112 57 157 102T214 111V151H0Z" fill="#e89952"/>
+     <path d="M0 112q99 31 147-1t67-16v56H0Z" fill="#873f3c"/>
+     <path d="M0 128q164-30 214 8v15H0Z" fill="#552f3d"/>
+     <g fill="#603339"><ellipse cx="176" cy="89" rx="3.3" ry="15"/><ellipse cx="188" cy="84" rx="3" ry="17"/><ellipse cx="198" cy="84" rx="2.3" ry="12"/></g>
+    </g>
+   </g>
+   <g transform="translate(103 18) scale(1.13)" filter="url(#shade)">
+    <rect x="-7" y="-7" width="228" height="165" rx="12" fill="#fff9eb"/>
+    <g clip-path="url(#window)">
+     <path fill="url(#sky)" d="M0 0h214v151H0z"/>
+     <circle cx="116" cy="65" r="26" fill="#ffe4a0"/>
+     <path d="M0 80 37 61l7 3 19-9 28 16 6-1 24 11 15-6 8 1 37-24 33 12v45H0Z" fill="#b55e76"/>
+     <path d="M0 48 30 55l15 19 8-3 15 11 10-1 23 8 18 2 26-7 11 1 21-16 12-1 25-16v64H0Z" fill="#77466b"/>
+     <path d="M0 74q51 9 62 17l45 4 43-4q48-25 64-12v35H0Z" fill="#49395f"/>
+     <path fill="url(#sea)" d="M0 95h214v56H0Z"/>
+     <path d="M95 97h41l-35 2 25 1-20 1 25 2-34 2h26l-1 1-14 2 20 1-18 2 12 1-21 1 12 1 6 2 10 1h-23l10 3-12 1h21l-17 1 6 2h7l-9 1 14 2h-19l7 1Z" fill="#ffcf89"/>
+     <path d="M68 100h19m-6 6h13m40 0h16m-64 4h13m-11 13h8m36-8h8m-7 6h16m-34 12h8" stroke="#ffb581" stroke-width=".8"/>
+     <path d="M0 88q48 9 74 12l18 1-55 6L0 120ZM214 84q-12 4-36 13l-35 4 37 3 34-1Z" fill="#302b4e"/>
+     <g fill="#201e39" color="#201e39">
+      <path d="M0 86 31 108l26 7 11 9 18 2 10 5-47-1 73 21H0ZM214 83l-29 23-14 3-6 4-33 4 25 3-7 3-23 5 18 1-12 8-42 14h123Z"/>
+      <use href="#tree" transform="translate(7 107) scale(3.4)"/><use href="#tree" transform="translate(21 110) scale(2.6)"/><use href="#tree" transform="translate(32 113) scale(1.7)"/><use href="#tree" transform="translate(42 116) scale(2)"/><use href="#tree" transform="translate(50 116) scale(1.2)"/><use href="#tree" x="60" y="120"/><use href="#tree" transform="translate(66 124) scale(.8)"/>
+      <use href="#tree" transform="translate(211 106) scale(3.9)"/><use href="#tree" transform="translate(199 105) scale(2.3)"/><use href="#tree" transform="translate(190 107) scale(2.8)"/><use href="#tree" transform="translate(180 110) scale(1.6)"/><use href="#tree" x="171" y="111"/><use href="#tree" x="165" y="115"/>
+     </g>
+     <g fill="none" stroke="#573858" stroke-width="1.1" stroke-linecap="round"><path d="M54 31q4-1 7 3 2-5 7-5M73 40q3-1 5 2 2-4 5-4M66 21q3-1 5 1 1-3 4-3"/></g>
+    </g>
+   </g>
+  </svg>
+  <h1>Выберите папку с фото</h1>
+  <p class="sub">Выберите папку в Finder или перетащите её сюда.</p>
+  <button id="open" class="primary"><svg class="i"><use href="#i-folder"/></svg>Открыть папку</button>
+  <div id="resume" class="row" hidden><button id="again" title="Открыть последнюю папку"><span>Продолжить</span><span id="againName" class="cut" dir="auto"></span></button><button id="forget" class="icon" title="Забыть папку" aria-label="Забыть папку"><svg class="i"><use href="#i-close"/></svg></button></div>
+  <div class="privacy"><svg class="i"><use href="#i-lock"/></svg>Снимки остаются на Mac</div>
+ </section>
+</main>
+<footer class="foot" id="foot">
+ <div class="hotkeys">
+  <span class="short"><kbd><svg class="i"><use href="#i-back"/></svg></kbd><kbd><svg class="i"><use href="#i-forward"/></svg></kbd>Листать</span>
+  <span class="short"><kbd>S</kbd>Вразнобой</span>
+  <span class="short"><kbd>F</kbd>На весь экран</span>
+ </div>
+</footer>
+<main id="viewer" hidden>
+ <section id="stage" aria-label="Просмотр">
+  <img id="photo" hidden alt="" draggable="false">
+  <div id="message" role="status" hidden><strong id="msgTitle"></strong><p id="msgHelp"></p></div>
+  <button id="prev" class="nav" title="Предыдущая фотография (←)" aria-label="Предыдущая фотография"><svg class="i"><use href="#i-left"/></svg></button>
+  <button id="next" class="nav" title="Следующая фотография (→)" aria-label="Следующая фотография"><svg class="i"><use href="#i-right"/></svg></button>
+ </section>
+ <div class="bar" id="bottomBar">
+  <div class="caption">
+   <div id="titleBox" class="row" aria-live="polite" aria-atomic="true"><span id="counter"></span><span id="fileName" class="cut" dir="auto"></span><span id="meta"></span></div>
+   <div id="zoomTools" class="row">
+    <button class="icon" id="zoomOut" aria-label="Уменьшить" title="Уменьшить (−)"><svg class="i"><use href="#i-minus"/></svg></button>
+    <button id="scale" title="Вписать в окно (0)" aria-label="Вписать в окно">Вписать</button>
+    <button class="icon" id="zoomIn" aria-label="Увеличить" title="Увеличить (+)"><svg class="i"><use href="#i-plus"/></svg></button>
+    <button class="icon" id="rotate" aria-label="Повернуть" title="Повернуть вправо (R)"><svg class="i"><use href="#i-rotate"/></svg></button>
+    <span class="divider"></span>
+    <button class="icon" id="stripToggle" aria-label="Миниатюры" aria-pressed="true" title="Показать или скрыть миниатюры (T)"><svg class="i"><use href="#i-strip"/></svg></button>
+   </div>
+   <div id="fileActions" class="row" role="group" aria-label="Действия со снимком">
+    <button id="download" disabled title="Скопировать оригинал в выбранную папку"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Скачать</button>
+    <button id="trash" disabled aria-keyshortcuts="Delete Backspace" title="Переместить оригинал в Корзину (Delete)"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Удалить</button>
+   </div>
+  </div>
+  <nav id="strip" aria-label="Миниатюры"></nav>
+ </div>
+</main>
+<dialog id="help" aria-labelledby="helpTitle">
+ <div class="row"><h2 id="helpTitle">Управление</h2><button id="helpClose" class="icon" aria-label="Закрыть подсказку"><svg class="i"><use href="#i-close"/></svg></button></div>
+ <p>Откройте папку или перетащите её в окно. В просмотр попадут снимки из этой папки без вложенных папок.</p>
+ <p>Выберите 5, 10 или 15 секунд и нажмите «Слайд-шоу». Показ идёт от текущего снимка по кругу. Кнопка «Пауза» останавливает его. Интервал можно менять во время показа.</p>
+ <div class="row hint"><span>Слайд-шоу / пауза</span><span><kbd>P</kbd> / <kbd>З</kbd></span></div>
+ <p>«Скачать» сохраняет копию оригинала в выбранной папке. Масштаб и поворот относятся только к просмотру.</p>
+ <p>«Удалить» или <kbd>Delete</kbd> перемещает оригинал в Корзину Mac после подтверждения. Для отмены нажмите «Отмена».</p>
+ <div class="row hint"><span>Листать</span><span>Колесо мыши <kbd>←</kbd><kbd>→</kbd></span></div>
+ <div class="row hint"><span>Сменить порядок</span><span><kbd>S</kbd> / <kbd>Ы</kbd></span></div>
+ <div class="row hint"><span>Другая папка</span><span><kbd>O</kbd></span></div>
+ <div class="row hint"><span>На весь экран</span><span><kbd>F</kbd></span></div>
+ <div class="row hint"><span>Миниатюры</span><span><kbd>T</kbd></span></div>
+ <div class="row hint"><span>Масштаб</span><span><kbd>−</kbd><kbd>+</kbd></span></div>
+ <div class="row hint"><span>Вписать в окно</span><span><kbd>0</kbd></span></div>
+ <div class="row hint"><span>Повернуть снимок</span><span><kbd>R</kbd></span></div>
+ <p>В режиме «Вразнобой» фотографии не повторяются, пока не закончится круг. Стрелка влево возвращает к предыдущему снимку.</p>
+ <p>Дважды нажмите на фото, чтобы увеличить его. Увеличенное фото можно передвигать мышью.</p>
+ <p>В Finder можно открыть снимок через «Открыть с помощью» → «Кадр». В просмотр попадут и соседние фотографии. Для выбора папки используйте ⌘O.</p>
+</dialog>
+<input type="file" id="picker" hidden multiple webkitdirectory directory>
+<div id="veil" hidden>Отпустите папку здесь</div>
+<div id="toast" role="status" hidden></div>
+<div id="busy" hidden></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const setVisible = (id, yes) => { $(id).hidden = !yes; };
+const bind = (id, fn) => $(id).addEventListener('click', fn);
+const byName = new Intl.Collator('ru', { numeric: true, sensitivity: 'base' });
+const isPhoto = name => !name.startsWith('.') && /\.(avif|bmp|gif|heic|heif|jfif|jpe?g|jpe|jxl|png|apng|tiff?|webp)$/i.test(name);
+const asFile = f => ({name:f.name, read:async()=>f});
+const fromFiles = files => Array.from(files)
+  .filter(f=>!f.webkitRelativePath || f.webkitRelativePath.split('/').length === 2)
+  .map(asFile);
+const prepare = entries => entries.filter(item=>isPhoto(item.name)).sort((a,b)=>byName.compare(a.name,b.name)||a.name.localeCompare(b.name,'ru'));
+function permutation(sorted, first) {
+  const rest=sorted.filter(item=>item!==first);
+  for(let i=rest.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [rest[i],rest[j]]=[rest[j],rest[i]];
+  }
+  const start=sorted.indexOf(first);
+  if(rest.length>1 && rest.every((item,i)=>item===sorted[(start+i+1)%sorted.length])){
+    [rest[0],rest[1]]=[rest[1],rest[0]];
+  }
+  return [first,...rest];
+}
+let originals=[],order=[],pos=0,mixed=false,folderHandle=null;
+let loadId=0,scanId=0,photoURL='',toastTimer,loadTimer,saveTimer;
+let zoom=1,angle=0,dx=0,dy=0,base=1,limitX=0,limitY=0,pointer=null;
+const stage=$('stage'),photo=$('photo'),strip=$('strip'),picker=$('picker');
+function tell(text,delay=3000){
+  clearTimeout(toastTimer);
+  $('toast').textContent=text;
+  setVisible('toast',true);
+  toastTimer=setTimeout(()=>setVisible('toast',false),delay);
+}
+function showState(title,help=''){
+  $('msgTitle').textContent=title;
+  $('msgHelp').textContent=help;
+  setVisible('message',true);
+}
+// Hide only the overlay. Keyboard focus can still reach it with Tab.
+const panels=[$('topBar'),$('bottomBar')];
+let panelTimer, keyboardFocus=false;
+function onPanel(node){return panels.some(panel=>panel.contains(node))}
+function fadePanels(){
+  if(!order.length || panels.some(panel=>panel.matches(':hover')) ||
+     (keyboardFocus && onPanel(document.activeElement)))return;
+  if(fileBusy || pendingRequest || $('help').hasAttribute('open') || pointer){
+    panelTimer=setTimeout(fadePanels,500);
+    return;
+  }
+  if(onPanel(document.activeElement))document.activeElement.blur();
+  document.body.classList.add('quiet');
+}
+function revealPanels(){
+  clearTimeout(panelTimer);
+  document.body.classList.remove('quiet');
+  if(order.length)panelTimer=setTimeout(fadePanels,2000);
+}
+for(const panel of panels){
+  panel.addEventListener('pointerenter',()=>clearTimeout(panelTimer));
+  panel.addEventListener('pointerleave',revealPanels);
+  panel.addEventListener('focusin',revealPanels);
+  panel.addEventListener('focusout',revealPanels);
+}
+document.addEventListener('pointermove',e=>{
+  if(order.length && !e.buttons)revealPanels();
+},{passive:true});
+document.addEventListener('pointerdown',()=>{
+  keyboardFocus=false;
+  if(order.length)revealPanels();
+},true);
+$('help').addEventListener('close',revealPanels);
+function viewMode(active){
+  document.body.classList.toggle('viewing',active);
+  revealPanels();
+  setPlaying(false);
+  for (const id of ['folder','viewer','modes','close','showTools']) setVisible(id,active);
+  for (const id of ['home','foot']) setVisible(id,!active);
+  setVisible('toast',false);
+}
+// Only schedule the next frame after the current image has finished loading.
+let playing=false, slideTimer=null, slideDelay=5000, failedFrame=false;
+function cancelSlide(){
+  clearTimeout(slideTimer);
+  slideTimer=null;
+}
+function scheduleSlide(){
+  cancelSlide();
+  if(!playing || document.hidden || order.length<2)return;
+  if(!failedFrame && (!loadedItem || loadedItem!==order[pos] || photo.hidden))return;
+  const ticket=loadId;
+  slideTimer=setTimeout(()=>{
+    slideTimer=null;
+    if(!playing || ticket!==loadId || document.hidden)return;
+    if(fileBusy || pendingRequest || $('help').hasAttribute('open'))return setPlaying(false);
+    if(pointer)return scheduleSlide();
+    step(1);
+  },failedFrame ? 1500 : slideDelay);
+}
+function setPlaying(active){
+  playing=active && order.length>1;
+  $('playShow').setAttribute('aria-pressed',String(playing));
+  $('showLabel').textContent=playing?'Пауза':'Слайд-шоу';
+  $('showIcon').setAttribute('href',playing?'#i-pause':'#i-play');
+  $('playShow').title=playing?'Приостановить слайд-шоу (P)':'Запустить слайд-шоу (P)';
+  scheduleSlide();
+}
+function toggleShow(){
+  if(!order.length || fileBusy || pendingRequest || $('help').hasAttribute('open'))return;
+  if(order.length<2){tell('Для слайд-шоу нужны хотя бы две фотографии.',2400);return}
+  setPlaying(!playing);
+  revealPanels();
+}
+bind('playShow',toggleShow);
+$('delay').addEventListener('change',()=>{
+  const seconds=Number($('delay').value);
+  if(![5,10,15].includes(seconds))return;
+  slideDelay=seconds*1000;
+  scheduleSlide();
+  revealPanels();
+});
+function modeUI(){
+  $('ordered').setAttribute('aria-pressed',String(!mixed));
+  $('shuffled').setAttribute('aria-pressed',String(mixed));
+}
+function chooseMode(value) {
+  if(fileBusy||pendingRequest)return;
+  if(!order.length || (value===mixed && !value))return;
+  const current=order[pos];
+  mixed=value;
+  order=mixed ? permutation(originals,current):originals;
+  pos=mixed ? 0:originals.indexOf(current);
+  modeUI();
+  scheduleSlide();
+  caption();
+  drawStrip();
+  tell(mixed ? 'Вразнобой · без повторов' : 'По порядку · по имени файла',1450);
+}
+function step(n){
+  if(order.length<2)return;
+  go((pos+n+order.length)%order.length);
+}
+function go(index) {
+  if(fileBusy||pendingRequest)return;
+  if(!order.length || index===pos || index<0 || index>=order.length)return;
+  pos=index;
+  display();
+}
+function caption(){
+  const item=order[pos];
+  $('fileName').textContent=item.name;
+  $('fileName').title=item.name;
+  $('counter').textContent=(pos+1)+' из '+order.length;
+  document.title=item.name+' · Кадр';
+}
+
+// The resource is bundled with Кадр. The bridge only accepts file indexes in the selected folder.
+const bridge = window.webkit?.messageHandlers?.kadr;
+let fileBusy=false, loadedItem=null, queuedOpen=false, guardUntil=0;
+function refreshActions(){
+  const item=order[pos];
+  const locked=!item || fileBusy || pendingRequest || loadedItem!==item || photo.hidden;
+  for(const id of ['download','trash'])$(id).disabled=locked;
+}
+function takePending(){
+  if(queuedOpen && !pendingRequest && !fileBusy){
+    queuedOpen=false;
+    requestFolder('pending');
+  }
+}
+function afterTrash(item){
+  // The native album keeps its original indexes even when the display order changes.
+  originals=originals.filter(i=>i!==item);
+  order=mixed ? order.filter(i=>i!==item) : originals;
+  resetStrip();
+  if(!order.length){
+    closeAlbum(true);
+    if(item.fromFolder)nativeRecents('');
+    tell('Снимок в Корзине. В подборке больше нет фотографий.',3800);
+    return;
+  }
+  pos=Math.min(pos,order.length-1);
+  for(const id of ['next','prev'])setVisible(id,order.length>1);
+  display();
+  savePosition();
+  tell('Снимок перемещён в Корзину',2300);
+}
+async function fileAction(action){
+  const item=order[pos], removing=action==='trash';
+  if(!item||fileBusy||pendingRequest||loadedItem!==item||photo.hidden||$('help').hasAttribute('open'))return;
+  if(removing && performance.now()<guardUntil)return;
+  if(!item.desktop){
+    tell('Для работы с оригиналом откройте его папку кнопкой «Открыть папку».',4500);
+    return;
+  }
+  setPlaying(false);
+  fileBusy=true;
+  refreshActions();
+  setVisible('toast',false);
+  setVisible('busy',true);
+  try{
+    const result=await nativeCall(action,item.album,item.index);
+    if(!result || order[pos]!==item)return;
+    if(removing && result==='trashed')afterTrash(item);
+    else if(!removing && result==='copied')tell('Копия сохранена в выбранной папке',2600);
+    else throw new Error('OPERATION');
+  }catch(e){
+    if(String(e).includes('CHANGED'))tell('Файл изменился или перемещён. Откройте папку заново.',5200);
+    else if(removing)tell('Не удалось переместить снимок в Корзину. Проверьте права доступа и диск.',5300);
+    else tell('Не удалось сохранить копию. Проверьте доступ и свободное место в папке.',5300);
+  }finally{
+    if(removing)guardUntil=performance.now()+650;
+    fileBusy=false;
+    setVisible('busy',false);
+    refreshActions();
+    takePending();
+  }
+}
+bind('download',()=>fileAction('download'));
+bind('trash',()=>fileAction('trash'));
+window.kadrDrag=on=>setVisible('veil',on&&!fileBusy&&!pendingRequest);
+let nativeFull = false, rememberedFolder = '', pendingRequest=false;
+function nativeCall(...args) {
+  if(!bridge)return Promise.reject(new Error('NO_BRIDGE'));
+  return bridge.postMessage(args);
+}
+function nativeRecents(name) {
+  rememberedFolder=name || '';
+  $('againName').textContent=rememberedFolder;
+  setVisible('resume',!!rememberedFolder);
+}
+function savePosition(){
+  clearTimeout(saveTimer);
+  const item=order[pos];
+  if(item?.desktop)nativeCall('save',item.album,item.index).catch(()=>{});
+}
+function appleFormat(name){
+  const suffix=name.split('.').pop().toLowerCase();
+  const formats={jpg:'jpeg',jpe:'jpeg',jfif:'jpeg',tif:'tiff',apng:'png'};
+  return 'image/'+(formats[suffix]||suffix);
+}
+function macItem(name,album,index){
+  const type=appleFormat(name);
+  return {name,album,index,desktop:true,async read(preview=false,convert=false){
+    const limit=preview ? 220 : (convert || /^image\/(heif|heic|tiff|jxl)$/.test(type)) ? 8192 : 0;
+    const encoded=await nativeCall('read',album,index,limit);
+    if(!encoded)throw new Error('Empty image');
+    const parts=[];
+    for(let i=0;i<encoded.length;i+=65536){
+      const str=atob(encoded.slice(i,i+65536)),part=new Uint8Array(str.length);
+      for(let j=0;j<str.length;j++)part[j]=str.charCodeAt(j);
+      parts.push(part);
+    }
+    return new Blob(parts,{type:limit?'image/png':type});
+  }};
+}
+async function requestFolder(command){
+  if(pendingRequest || fileBusy){if(command==='pending')queuedOpen=true;return}
+  if($('help').hasAttribute('open'))help();
+  setPlaying(false);
+  pendingRequest=true;refreshActions();
+  const mine=++scanId;
+  setVisible('busy',true);
+  try{
+    const pack=await nativeCall(command);
+    if(mine!==scanId||!pack)return;
+    const [label,filenames,startAt,album,fromFolder=true]=pack;
+    const entries=filenames.map((name,index)=>macItem(name,album,index));
+    if(fromFolder)nativeRecents(label);
+    for(const entry of entries)entry.fromFolder=fromFolder;
+    finishScan(entries,label,null,startAt);
+  }catch(e){
+    if(mine!==scanId)return;
+    if(String(e).includes('EMPTY'))tell('В папке нет фотографий. Выберите папку, где лежат сами снимки.',4800);
+    else tell('Не удалось открыть папку. Проверьте доступ в Finder и выберите папку ещё раз.',4800);
+  }finally{pendingRequest=false;if(mine===scanId)setVisible('busy',false);refreshActions();takePending()}
+}
+function pick(){return requestFolder('folder')}
+window.kadrOpenPending=()=>requestFolder('pending');
+window.kadrPick=pick;
+window.kadrShuffle=()=>chooseMode(!mixed);
+window.kadrNext=step;
+window.kadrStrip=toggleStrip;
+window.kadrHelp=help;
+window.kadrScreen=enabled=>{nativeFull=enabled;updateFull()};
+async function initDesktop(){
+  if(!bridge){tell('Откройте приложение «Кадр» в Finder.',4500);return}
+  try{
+    const last=await nativeCall('ready');
+    if(!order.length)nativeRecents(last);
+    await window.kadrOpenPending();
+  }catch{tell('Выберите папку со снимками.')}
+}
+
+function finishScan(entries,label,handle,startAt) {
+  const sorted=prepare(entries);
+  if(!sorted.length){
+    tell('В этой папке нет снимков подходящего формата. Проверьте вложенные папки.',5200);
+    return;
+  }
+  clearTimeout(saveTimer);
+  resetStrip();
+  folderHandle=handle||null;
+  originals=sorted;
+  order=originals;
+  mixed=false;
+  pos=Math.max(0,order.findIndex(item=>item.name===startAt));
+  $('folderName').textContent=label||'Фотографии';
+  $('folderName').title=label;
+  for(const id of ['next','prev'])setVisible(id,order.length>1);
+  viewMode(true);
+  modeUI();
+  display();
+  savePosition();
+}
+async function scan(read,label,handle=null,startAt=''){
+  setPlaying(false);
+  const id=++scanId;
+  setVisible('busy',true);
+  try{
+    const entries=await read();
+    if(id===scanId&&!fileBusy&&!pendingRequest)finishScan(entries,label,handle,startAt);
+  }catch(error){
+    if(id===scanId && error.name!=='AbortError')tell('Не удалось прочитать папку. Выберите её ещё раз с помощью кнопки «Открыть папку».',5000);
+  }finally{if(id===scanId)setVisible('busy',false)}
+}
+function openHandle(handle,startAt=''){
+  return scan(async()=>{
+    if(handle.requestPermission && await handle.requestPermission({mode:'read'})!=='granted')throw new Error('Permission');
+    const list=[];
+    for await(const entry of handle.values()){
+      if(entry.kind==='file' && isPhoto(entry.name)) list.push({name:entry.name,read:()=>entry.getFile()});
+    }
+    return list;
+  },handle.name,handle,startAt);
+}
+
+picker.addEventListener('change',()=>{
+  const files=Array.from(picker.files);
+  if(!files.length)return;
+  const label=files[0].webkitRelativePath?.split('/')[0]||'Фотографии';
+  scan(()=>fromFiles(files),label);
+  picker.value='';
+});
+async function readEntry(dir){
+  const reader=dir.createReader(),items=[];
+  for(;;){
+    const batch=await new Promise((ok,fail)=>reader.readEntries(ok,fail));
+    if(!batch.length)return items;
+    for(const entry of batch)if(entry.isFile && isPhoto(entry.name)){
+      items.push({name:entry.name,read:()=>new Promise((ok,fail)=>entry.file(ok,fail))});
+    }
+  }
+}
+let dragDepth=0;
+document.addEventListener('dragenter',e=>{
+  e.preventDefault();
+  if(Array.from(e.dataTransfer.types).includes('Files')){
+    ++dragDepth;setVisible('veil',true);
+  }
+});
+document.addEventListener('dragleave',()=>{if(--dragDepth<=0){dragDepth=0;setVisible('veil',false)}});
+document.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy'});
+document.addEventListener('drop',async e=>{
+  e.preventDefault();dragDepth=0;setVisible('veil',false);
+  if(fileBusy||pendingRequest)return;
+  const dt=e.dataTransfer,first=dt.items?.[0],files=Array.from(dt.files);
+  const entry=first?.webkitGetAsEntry?.();
+  let handle;
+  try{handle=await first?.getAsFileSystemHandle?.()}catch{}
+  if(handle?.kind==='directory')return openHandle(handle);
+  if(entry?.isDirectory)return scan(()=>readEntry(entry),entry.name);
+  if(files.length){
+    await scan(()=>files.map(asFile),'Выбранные снимки');
+    if(files.length===1 && isPhoto(files[0].name))tell('Чтобы листать соседние фото, перетащите папку целиком.',4200);
+  }else tell('Выберите папку кнопкой «Открыть папку».');
+});
+function clearPhoto(){
+  cancelSlide();failedFrame=false;
+  loadedItem=null;refreshActions();
+  ++loadId;
+  clearTimeout(loadTimer);
+  photo.onload=null;photo.onerror=null;
+  photo.hidden=true;photo.removeAttribute('src');
+  if(photoURL)URL.revokeObjectURL(photoURL);
+  photoURL='';
+  setVisible('message',false);
+}
+function closeAlbum(internal=false){
+  if((fileBusy||pendingRequest)&&internal!==true)return;
+  ++scanId;
+  setVisible('busy',false);
+  savePosition();clearPhoto();resetStrip();
+  folderHandle=null;order=[];originals=[];pos=0;
+  document.title='Кадр · Просмотр фотографий';
+  viewMode(false);
+}
+function fit(){
+  if(photo.hidden || !photo.naturalWidth || !photo.naturalHeight)return;
+  const w=photo.naturalWidth,h=photo.naturalHeight;
+  const rotated=angle%180!==0;
+  const iw=rotated?h:w,ih=rotated?w:h;
+  base=Math.min(stage.clientWidth/iw,stage.clientHeight/ih,1);
+  const factor=base*zoom;
+  limitX=Math.max(0,(iw*factor-stage.clientWidth)/2);
+  limitY=Math.max(0,(ih*factor-stage.clientHeight)/2);
+  dx=Math.min(limitX,Math.max(-limitX,dx));
+  dy=Math.min(limitY,Math.max(-limitY,dy));
+  photo.style.width=w*factor+'px';photo.style.height=h*factor+'px';
+  photo.style.transform='translate(-50%,-50%) translate('+dx+'px,'+dy+'px) rotate('+angle+'deg)';
+  stage.classList.toggle('big',zoom>1);
+  $('scale').textContent=Math.max(1,Math.round(factor*100))+'%';
+  $('zoomOut').disabled=zoom<=1;
+  $('zoomIn').disabled=zoom>=Math.max(8,2/base);
+}
+function magnify(value){
+  if(photo.hidden || base<=0)return;
+  const original=zoom;
+  zoom=Math.max(1,Math.min(value,Math.max(8,2/base)));
+  dx*=zoom/original;dy*=zoom/original;
+  fit();
+}
+function rotate(){
+  if(photo.hidden)return;
+  angle=(angle+90)%360;
+  zoom=1;dx=0;dy=0;fit();
+}
+async function display(){
+  clearPhoto();
+  const ticket=loadId,item=order[pos];
+  caption();
+  zoom=1;dx=dy=angle=0;pointer=null;
+  stage.classList.remove('drag','big');
+  $('meta').textContent='';
+  $('scale').textContent='· · ·';
+  for(const id of ['zoomIn','zoomOut','rotate','scale'])$(id).disabled=true;
+  photo.alt=item.name;
+  loadTimer=setTimeout(()=>{if(ticket===loadId)showState('Открываю фото…')},360);
+  const fail=()=>{
+    if(ticket!==loadId)return;
+    clearTimeout(loadTimer);photo.hidden=true;
+    failedFrame=true;scheduleSlide();
+    $('scale').textContent='—';
+    showState('Не удалось открыть снимок',/\.(heif|heic|tiff?)$/i.test(item.name)?
+      'Не удалось прочитать файл. Проверьте его в Finder или перейдите к следующему снимку.':
+      'Файл недоступен, повреждён или его формат не поддерживается. Можно листать дальше.');
+  };
+  clearTimeout(saveTimer);saveTimer=setTimeout(savePosition,550);
+  drawStrip();
+  try{
+    const file=await item.read();
+    if(ticket!==loadId)return;
+    photoURL=URL.createObjectURL(file);
+    photo.onload=()=>{
+      if(ticket!==loadId)return;
+      clearTimeout(loadTimer);
+      setVisible('message',false);photo.hidden=false;
+      $('meta').textContent=photo.naturalWidth+' × '+photo.naturalHeight;
+      $('rotate').disabled=$('scale').disabled=false;
+      fit();loadedItem=item;refreshActions();scheduleSlide();
+    };
+    let triedNative=false;
+    photo.onerror=async()=>{
+      if(ticket!==loadId)return;
+      if(triedNative||!item.desktop){fail();return}
+      triedNative=true;
+      try{
+        const converted=await item.read(false,true);
+        if(ticket!==loadId)return;
+        if(photoURL)URL.revokeObjectURL(photoURL);
+        photoURL=URL.createObjectURL(converted);
+        photo.src=photoURL;
+      }catch{fail()}
+    };
+    photo.src=photoURL;
+  }catch{fail()}
+}
+// Decode only visible miniatures, with at most two thumbnails in progress.
+let pending=[],inFlight=0,albumId=0;
+const miniatures=new Map(),drawing=new Set();
+function resetStrip(){
+  ++albumId;pending=[];drawing.clear();miniatures.clear();strip.replaceChildren();
+}
+function applyMini(el,item){
+  if(el.item!==item)return;
+  const src=miniatures.get(item);
+  if(!src){el.textContent='—';el.classList.add('bad');return}
+  const img=new Image();
+  img.alt='';img.src=src;img.draggable=false;
+  el.replaceChildren(img);
+}
+async function thumbnail(item){
+  const rev=albumId;
+  drawing.add(item);inFlight++;
+  let url,src='';
+  try{
+    const file=await item.read(true);
+    if(albumId!==rev)return;
+    const img=new Image();
+    url=URL.createObjectURL(file);
+    await new Promise((ok,fail)=>{img.onload=ok;img.onerror=fail;img.src=url});
+    if(albumId!==rev)return;
+    const canvas=document.createElement('canvas');
+    canvas.width=144;canvas.height=116;
+    const factor=Math.max(144/img.naturalWidth,116/img.naturalHeight);
+    const w=img.naturalWidth*factor,h=img.naturalHeight*factor;
+    const ctx=canvas.getContext('2d',{alpha:false});
+    ctx.drawImage(img,(144-w)/2,(116-h)/2,w,h);
+    src=canvas.toDataURL('image/jpeg',.84);
+  }catch{}finally{
+    if(url)URL.revokeObjectURL(url);
+    if(rev===albumId){
+      drawing.delete(item);
+      miniatures.set(item,src);
+      if(miniatures.size>100)miniatures.delete(miniatures.keys().next().value);
+      for(const el of strip.children)if(el.item===item)applyMini(el,item);
+    }
+    --inFlight;pump();
+  }
+}
+function pump(){
+  while(pending.length && inFlight<2){
+    const item=pending.shift();
+    if(!drawing.has(item) && !miniatures.has(item))thumbnail(item);
+  }
+}
+function drawStrip(){
+  pending=[];
+  if(strip.hidden || !strip.offsetWidth || !order.length)return;
+  const size=window.matchMedia('(max-width:700px)').matches?66:84;
+  let count=Math.max(1,Math.min(15,Math.floor((strip.clientWidth-12)/size)));
+  if(count%2===0)count--;
+  count=Math.min(order.length,count);
+  const start=Math.max(0,Math.min(order.length-count,pos-Math.floor(count/2)));
+  const existing=new Map(Array.from(strip.children,el=>[el.item,el]));
+  const frag=document.createDocumentFragment(),hadFocus=strip.contains(document.activeElement);
+  for(let i=start;i<start+count;i++){
+    const item=order[i];
+    let el=existing.get(item);
+    if(!el){
+      el=document.createElement('button');
+      el.className='thumb';el.item=item;
+      el.title=item.name;
+      el.setAttribute('aria-label',item.name);
+      el.onclick=()=>go(el.index);
+      if(miniatures.has(item))applyMini(el,item);
+    }
+    if(!miniatures.has(item))pending.push(item);
+    el.index=i;
+    el.setAttribute('aria-current',String(i===pos));
+    frag.append(el);
+  }
+  strip.replaceChildren(frag);
+  if(hadFocus)strip.querySelector('[aria-current=true]')?.focus({preventScroll:true});
+  pump();
+}
+function toggleStrip(){
+  revealPanels();
+  strip.hidden=!strip.hidden;
+  $('stripToggle').setAttribute('aria-pressed',String(!strip.hidden));
+  fit();drawStrip();
+}
+if(window.ResizeObserver){
+  new ResizeObserver(()=>{fit();drawStrip()}).observe(stage);
+}else window.addEventListener('resize',()=>{fit();drawStrip()});
+function fullscreenNow(){return nativeFull}
+async function fullscreen(){try{await nativeCall('screen')}catch{tell('Нажмите зелёную кнопку окна для полноэкранного просмотра.')}}
+function updateFull(){
+  const active=!!fullscreenNow();
+  $('fullIcon').setAttribute('href',active?'#i-exit':'#i-full');
+  const label=active?'Выйти из полноэкранного режима':'На весь экран';
+  $('full').title=label+' (F)';
+  $('full').setAttribute('aria-label',label);
+}
+for(const type of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(type,updateFull);
+function help() {
+  setPlaying(false);
+  if(fileBusy||pendingRequest)return;
+  if(typeof $('help').showModal!=='function'){
+    $('help').toggleAttribute('open');
+    $('help').style.cssText='position:fixed;z-index:7;inset:0;margin:auto;height:max-content;';
+    return;
+  }
+  if($('help').open)$('help').close();
+  else $('help').showModal();
+}
+bind('open',pick);bind('openMore',pick);
+bind('again',()=>requestFolder('resume'));
+bind('forget',async()=>{nativeRecents('');try{await nativeCall('forget')}catch{}});
+bind('close',closeAlbum);
+bind('prev',()=>step(-1));bind('next',()=>step(1));
+bind('ordered',()=>chooseMode(false));bind('shuffled',()=>chooseMode(true));
+bind('stripToggle',toggleStrip);bind('rotate',rotate);
+bind('zoomOut',()=>magnify(zoom/1.35));bind('zoomIn',()=>magnify(zoom*1.35));bind('scale',()=>magnify(1));
+bind('full',fullscreen);bind('helpBtn',help);bind('helpClose',help);
+$('help').addEventListener('click',e=>{
+  if(e.target!==$('help'))return;
+  const b=$('help').getBoundingClientRect();
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)help();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Tab')keyboardFocus=true;
+  if(order.length && (e.key==='Tab'||onPanel(e.target)))revealPanels();
+  if(e.metaKey||e.altKey||e.ctrlKey||e.isComposing)return;
+  if($('help').hasAttribute('open')){if(!window.HTMLDialogElement&&e.key==='Escape')help();return}
+  if(e.target.closest?.('input, textarea, [contenteditable="true"]'))return;
+  if(e.target===$('delay') && e.code!=='KeyP')return;
+  if(fileBusy||pendingRequest){e.preventDefault();return}
+  if(['Backspace','Delete'].includes(e.key)||['Delete','Backspace'].includes(e.code)){
+    e.preventDefault();
+    if(!e.repeat&&!e.shiftKey&&order.length)fileAction('trash');
+    return;
+  }
+  if(e.key==='?'||e.code==='F1'){e.preventDefault();help();return}
+  if(e.code==='KeyO'){e.preventDefault();if(!e.repeat)pick();return}
+  if(e.code==='KeyF'){e.preventDefault();if(!e.repeat)fullscreen();return}
+  if(!order.length)return;
+  if(e.code==='KeyP'){e.preventDefault();if(!e.repeat)toggleShow();return}
+  if(e.code==='Escape' && playing){e.preventDefault();setPlaying(false);revealPanels();return}
+  if(e.repeat && ['KeyS','KeyR','KeyT'].includes(e.code))return;
+  switch(e.code){
+    case 'ArrowLeft':case 'PageUp':step(-1);break;
+    case 'ArrowRight':case 'PageDown':step(1);break;
+    case 'Space':if(e.target instanceof HTMLButtonElement)return;step(1);break;
+    case 'Home':go(0);break;
+    case 'End':go(order.length-1);break;
+    case 'KeyS':chooseMode(!mixed);break;
+    case 'KeyR':rotate();break;
+    case 'KeyT':toggleStrip();break;
+    case 'Equal':case 'NumpadAdd':magnify(zoom*1.35);break;
+    case 'Minus':case 'NumpadSubtract':magnify(zoom/1.35);break;
+    case 'Digit0':case 'Numpad0':magnify(1);break;
+    case 'Escape':if(fullscreenNow())return;if(zoom>1)magnify(1);else closeAlbum();break;
+    default:return;
+  }
+  e.preventDefault();
+});
+let amount=0,lastWheel=-200,lastTurn=-300;
+$('viewer').addEventListener('wheel',e=>{
+  if(fileBusy||pendingRequest||!order.length||$('help').open||e.metaKey)return;
+  e.preventDefault();
+  if(e.ctrlKey){magnify(zoom*Math.exp(-e.deltaY*.012));return}
+  const now=performance.now();
+  const raw=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+  const delta=e.deltaMode?raw*45:raw;
+  const elapsed=now-lastWheel;
+  if(elapsed>145 || amount*delta<0)amount=0;
+  lastWheel=now;
+  if((now-lastTurn<200 && elapsed<95)||Math.abs(delta)<1)return;
+  amount+=delta;
+  if(Math.abs(amount)>=36){
+    step(Math.sign(amount));amount=0;lastTurn=now;
+  }
+},{passive:false});
+stage.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button')||e.button!==0||!e.isPrimary)return;
+  pointer={id:e.pointerId,x:e.clientX,y:e.clientY,dx,dy};
+  stage.setPointerCapture(e.pointerId);
+  stage.classList.add('drag');
+});
+stage.addEventListener('pointermove',e=>{
+  if(pointer?.id!==e.pointerId||zoom<=1)return;
+  dx=pointer.dx+e.clientX-pointer.x;
+  dy=pointer.dy+e.clientY-pointer.y;fit();
+});
+stage.addEventListener('pointerup',e=>{
+  if(pointer?.id!==e.pointerId)return;
+  const x=e.clientX-pointer.x,y=e.clientY-pointer.y;
+  pointer=null;
+  stage.classList.remove('drag');
+  if(zoom===1 && Math.abs(x)>55 && Math.abs(x)>1.5*Math.abs(y))step(x<0?1:-1);
+});
+stage.addEventListener('pointercancel',()=>{pointer=null;stage.classList.remove('drag')});
+stage.addEventListener('dblclick',e=>{if(!e.target.closest('button'))magnify(zoom>1?1:2)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)savePosition();scheduleSlide()});
+window.addEventListener('pagehide',savePosition);
+initDesktop();
+</script>
+</body>
+</html>
