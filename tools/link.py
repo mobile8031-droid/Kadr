@@ -142,7 +142,7 @@ def link(arch,info,res):
     Path('build/'+arch+'.json').write_text(json.dumps(ns))
     return cpu,sub,image
 def bundle():
-    root=Path('dist/Кадр 2.3.app/Contents')
+    root=Path('dist/Кадр 2.4.app/Contents')
     for sub in ('MacOS','_CodeSignature','Resources'):(root/sub).mkdir(parents=True,exist_ok=True)
     plist=plistlib.loads(Path('src/Info.plist').read_bytes())
     info=plistlib.dumps(plist)

@@ -1,4 +1,4 @@
-// Кадр 2.3 — macOS 12+. Single window, WebKit events on the main thread.
+// Кадр 2.4 — macOS 12+. Single window, WebKit events on the main thread.
 #include "Mac.h"
 static O app,window,view,delegate,defaults,fm;
 static O paths,descriptionFilter,pendingPaths,folder,shownPath,shownStamp;
@@ -21,8 +21,6 @@ static B kind(O o,Text s){return test(o,"isKindOfClass:",cls(s));}
 static O nameOf(O path){return get(path,"lastPathComponent");}
 static O concat(O a,O b){return one(a,"stringByAppendingString:",b);}
 static void evalJS(Text js){put2(view,"evaluateJavaScript:completionHandler:",str(js),0);}
-static O setting(Text s){return one(defaults,"stringForKey:",str(s));}
-static void store(O x,Text key){put2(defaults,"setObject:forKey:",x,str(key));}
 static void forget(void){
     put(defaults,"removeObjectForKey:",str("LastName"));
     put(defaults,"removeObjectForKey:",str("LastDirectory"));
@@ -93,8 +91,6 @@ static void openAlbum(O block,O requested,O start){
     remaining=count(files);
     O pack=list();
     if(root){
-        store(root,"LastDirectory");
-        put(defaults,"removeObjectForKey:",str("LastName"));
         add(pack,nameOf(root));
     }else add(pack,str("Выбранные снимки"));
     add(pack,names);
@@ -179,10 +175,6 @@ static void trash(O block,O path,W index){
     msg(void,W,O)(paths,sel("replaceObjectAtIndex:withObject:"),index,get(cls("NSNull"),"null"));
     replace(&shownPath,0);replace(&shownStamp,0);
     remaining=remaining-1;
-    if(folder){
-        put(defaults,"removeObjectForKey:",str("LastName"));
-        if(!remaining)forget();
-    }
     reply(block,str("trashed"),0);
 }
 static void dispatch(O args,O block){
@@ -192,8 +184,7 @@ static void dispatch(O args,O block){
     O cmd=at(args,0);
     if(is(cmd,"ready")){
         ready=1;
-        O last=nameOf(setting("LastDirectory"));
-        if(last)reply(block,last,0);else cancel(block);
+        cancel(block);
         return;
     }
     if(is(cmd,"forget")){forget();cancel(block);return;}
@@ -204,16 +195,10 @@ static void dispatch(O args,O block){
         replace(&pendingPaths,0);
         openAlbum(block,batch,0);return;
     }
-    if(is(cmd,"resume")||is(cmd,"folder")){
-        O p=0;
-        O start=0;
-        if(is(cmd,"folder"))p=pickDirectory(0);
-        else{
-            p=setting("LastDirectory");start=setting("LastName");
-            if(!p||!equal(dict(attrs(p),NSFileType),NSFileTypeDirectory)){error(block,"FOLDER");return;}
-        }
+    if(is(cmd,"folder")){
+        O p=pickDirectory(0);
         if(!p){cancel(block);return;}
-        openAlbum(block,one(cls("NSArray"),"arrayWithObject:",p),start);return;
+        openAlbum(block,one(cls("NSArray"),"arrayWithObject:",p),0);return;
     }
     if(count(args)<3||!kind(at(args,1),"NSNumber")||!kind(at(args,2),"NSNumber")){
         error(block,"REQUEST");return;
@@ -225,7 +210,6 @@ static void dispatch(O args,O block){
     O path=at(paths,index);
     if(!kind(path,"NSString")){error(block,"CHANGED");return;}
     if(is(cmd,"save")){
-        if(folder)store(nameOf(path),"LastName");
         cancel(block);return;
     }
     if(is(cmd,"read")&&count(args)==4&&kind(at(args,3),"NSNumber")){
@@ -372,6 +356,7 @@ int main(void){
     msg(B,W)(app,sel("setActivationPolicy:"),0);
     fm=get(cls("NSFileManager"),"defaultManager");
     defaults=get(cls("NSUserDefaults"),"standardUserDefaults");
+    forget();
     O regex=str("[^.].*[.](jpg|jpe|jpeg|jfif|png|apng|heic|heif|avif|gif|bmp|tif|tiff|webp|jxl)");
     descriptionFilter=get(two(cls("NSPredicate"),"predicateWithFormat:argumentArray:",str("SELF MATCHES[c] %@"),one(cls("NSArray"),"arrayWithObject:",regex)),"retain");
     delegate=get(alloc(delegateClass()),"init");
@@ -380,6 +365,7 @@ int main(void){
     put(window,"setTitle:",str("Кадр"));
     put(window,"setDelegate:",delegate);
     flag(window,"setReleasedWhenClosed:",0);
+    flag(window,"setRestorable:",0);
     minSize(window);
     setNum(window,"setCollectionBehavior:",128);
     run(window,"center");

@@ -3,7 +3,7 @@ import struct as st,hashlib,plistlib,json,sys
 def h(b):return hashlib.sha256(b).digest()
 def check(app):
     info=(app/'Info.plist').read_bytes()
-    pl=plistlib.loads(info);assert pl['CFBundleShortVersionString']=='2.3'
+    pl=plistlib.loads(info);assert pl['CFBundleShortVersionString']=='2.4'
     res=(app/'_CodeSignature/CodeResources').read_bytes()
     seal=plistlib.loads(res)
     for n,v in seal['files2'].items():

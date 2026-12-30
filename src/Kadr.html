@@ -602,8 +602,7 @@ function nativeRecents(name) {
 }
 function savePosition(){
   clearTimeout(saveTimer);
-  const item=order[pos];
-  if(item?.desktop)nativeCall('save',item.album,item.index).catch(()=>{});
+
 }
 function appleFormat(name){
   const suffix=name.split('.').pop().toLowerCase();
@@ -637,7 +636,7 @@ async function requestFolder(command){
     if(mine!==scanId||!pack)return;
     const [label,filenames,startAt,album,fromFolder=true]=pack;
     const entries=filenames.map((name,index)=>macItem(name,album,index));
-    if(fromFolder)nativeRecents(label);
+    nativeRecents('');
     for(const entry of entries)entry.fromFolder=fromFolder;
     finishScan(entries,label,null,startAt);
   }catch(e){
@@ -657,8 +656,8 @@ window.kadrScreen=enabled=>{nativeFull=enabled;updateFull()};
 async function initDesktop(){
   if(!bridge){tell('Откройте приложение «Кадр» в Finder.',4500);return}
   try{
-    const last=await nativeCall('ready');
-    if(!order.length)nativeRecents(last);
+    await nativeCall('ready');
+    nativeRecents('');
     await window.kadrOpenPending();
   }catch{tell('Выберите папку со снимками.')}
 }
@@ -956,7 +955,7 @@ function help() {
   else $('help').showModal();
 }
 bind('open',pick);bind('openMore',pick);
-bind('again',()=>requestFolder('resume'));
+bind('again',()=>pick());
 bind('forget',async()=>{nativeRecents('');try{await nativeCall('forget')}catch{}});
 bind('close',closeAlbum);
 bind('prev',()=>step(-1));bind('next',()=>step(1));

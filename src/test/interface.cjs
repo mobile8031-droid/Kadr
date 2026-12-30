@@ -45,7 +45,9 @@ const files=['Лето 11.png','Лето 3.png','Лето 2.png','Лето 1.png
 let album=22, pack=['Папка',files,'',album,true];
 const bridge={async postMessage(args){
   const [cmd,token,id,size]=args;
-  if(cmd==='pending'||cmd==='ready'||cmd==='save'||cmd==='forget')return null;
+  if(cmd==='ready')return 'Старая личная папка';
+  if(cmd==='save'||cmd==='resume')throw new Error('Unexpected session persistence');
+  if(cmd==='pending'||cmd==='forget')return null;
   if(cmd==='folder'||cmd==='resume')return pack;
   assert.equal(token,album);
   assert.ok(files[id]);
@@ -72,9 +74,12 @@ const check=(file,number)=>{
 };
 (async()=>{
   execute(js);await tick();
+  assert.ok(!ids.home.hidden&&ids.resume.hidden&&execute("order.length")===0);
+  assert.equal(ids.againName.textContent,'');
   key('Delete');assert.equal(calls.length,0);
   await ids.open.click();await tick();check(files[3],'1 из 4');
   assert.equal(ids.strip.children.length,4);
+  assert.ok(ids.resume.hidden);
   if(process.argv.includes('--realtime')){
     ids.playShow.click();
     for(const seconds of [5,10,15]){
