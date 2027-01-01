@@ -10,7 +10,7 @@ def uleb(i):
     return bytes([i]) if i<128 else bytes([128|(i&127)])+uleb(i>>7)
 def h(b):return hashlib.sha256(b).digest()
 def cdir(exe,textsize,info,resources):
-    ident=b'local.kadr.viewer\x00'
+    ident=b'local.kadr.viewer.sun\x00'
     req=be('3I',0xfade0c01,12,0)
     hashes=h(resources)+h(req)+h(info)
     ix=88+len(ident)+len(hashes)
@@ -25,7 +25,7 @@ def ordinal(sym):
     if sym.startswith('NS'):return 4
     if sym=='CFRelease':return 3
     if sym=='CGImageRelease':return 5
-    if 'CGImageSource' in sym:return 6
+    if 'CGImageSource' in sym or 'CGImageProperty' in sym:return 6
     if sym.startswith(('objc_','class_','sel_')):return 2
     raise Exception(sym)
 def link(arch,info,res):
@@ -143,7 +143,7 @@ def link(arch,info,res):
     Path('build/'+arch+'.json').write_text(json.dumps(ns))
     return cpu,sub,image
 def bundle():
-    root=Path('dist/Kadr-2.5.app/Contents')
+    root=Path('dist/Kadr-2.5-Sun.app/Contents')
     for sub in ('MacOS','_CodeSignature','Resources'):(root/sub).mkdir(parents=True,exist_ok=True)
     plist=plistlib.loads(Path('src/Info.plist').read_bytes())
     info=plistlib.dumps(plist)

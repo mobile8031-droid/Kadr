@@ -1,0 +1,2 @@
+0121266ce19ff6182968efd154f47c9e494ec9b8861a6d380ddddb90a4c6bf89  Kadr-2.5-Sun-Mac.zip
+da647dd9be8d23302ead51f78a1f3aadb2b8263f3273af011ca00ad1d26826d8  Kadr-2.5-Sun-Source.zip

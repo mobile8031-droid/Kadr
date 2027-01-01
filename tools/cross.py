@@ -107,7 +107,7 @@ class Generate:
             right=self.expr(a.right)
             t='ptr' if 'ptr' in (left[0],right[0]) else 'i64'
             x=self.conv(left,t)[1];y=self.conv(right,t)[1]
-            code={'+':'add','-':'sub','==':'icmp eq','!=':'icmp ne','>=':'icmp uge','<':'icmp ult','>':'icmp ugt'}[op]
+            code={'+':'add','-':'sub','*':'mul','==':'icmp eq','!=':'icmp ne','>=':'icmp uge','<':'icmp ult','>':'icmp ugt'}[op]
             return self.val('i1' if code.startswith('icmp') else t, f'{code} {t} {x}, {y}')
         if isinstance(a,A.FuncCall):
             if isinstance(a.name,A.Cast):

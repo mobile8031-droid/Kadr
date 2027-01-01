@@ -9,7 +9,7 @@ fi
 /usr/bin/xcrun --find clang >/dev/null
 /usr/bin/plutil -lint Info.plist
 out="$(mktemp -d "$PWD/Kadr-build.XXXXXX")"
-app="$out/Kadr-2.5.app"
+app="$out/Kadr-2.5-Sun.app"
 contents="$app/Contents"
 mkdir -p "$contents/MacOS" "$contents/Resources"
 cp Info.plist "$contents/"
@@ -21,5 +21,7 @@ cp Kadr.html Kadr.icns "$contents/Resources/"
 /usr/bin/codesign --force --sign - --timestamp=none "$app"
 /usr/bin/codesign --verify --strict --verbose=2 "$app"
 /usr/bin/xcrun lipo -verify_arch x86_64 arm64 "$contents/MacOS/Kadr"
-/usr/bin/ditto -c -k --keepParent "$app" "$out/Kadr-2.5-Mac.zip"
+cp ../LICENSE ../NOTICE "$out/"
+/usr/bin/ditto -c -k --keepParent "$app" "$out/Kadr-2.5-Sun-Mac.zip"
+(cd "$out" && /usr/bin/zip -q Kadr-2.5-Sun-Mac.zip LICENSE NOTICE)
 printf 'Готово. Папка с приложением и ZIP-архивом\n%s\n' "$out"
