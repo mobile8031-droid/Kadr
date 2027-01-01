@@ -2,6 +2,10 @@
 
 Просмотрщик фото, видео и аудио для macOS 12 и новее, Intel и Apple Silicon. Локальные файлы остаются на Mac.
 
+![Стартовый экран Kadr 2.5 с кнопкой «Открыть папку»](docs/kadr-2.5-macos.webp)
+
+*Стартовый экран Kadr 2.5 «Панорама» на macOS.*
+
 ## Что нового после Kadr 2.4.2
 
 - Новый монохромный дизайн «Панорама»: белая иконка с горным силуэтом и обновлённая стартовая страница.
@@ -29,7 +33,3 @@ bash src/build-mac.sh
 ## Предыдущая версия
 
 [Релиз Kadr 2.4.2](https://github.com/mobile8031-droid/Kadr/releases/tag/w2.4.2).
-
-Снимок интерфейса версии 2.4.2:
-
-<img width="1034" height="696" alt="Интерфейс Kadr 2.4.2" src="https://github.com/user-attachments/assets/75ba9807-6cd1-409d-86c2-e1a63fbba6cd" />
