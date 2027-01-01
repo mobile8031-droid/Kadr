@@ -19,8 +19,9 @@ def cdir(exe,textsize,info,resources):
     directory=be('9I4B4I4Q',0xfade0c02,88+len(ident)+len(hashes),0x20400,2,ix,88,3,align(size,4096)//4096,size,32,2,0,12,0,0,0,0,0,0,textsize,1)+ident+hashes
     return pad(be('7I',0xfade0cc0,28+len(directory)+len(req),2,0,28,2,28+len(directory))+directory+req,16)
 base=0x100000000
-dylibs=['/usr/lib/libSystem.B.dylib','/usr/lib/libobjc.A.dylib']+['/System/Library/Frameworks/'+n+'.framework/Versions/'+('C' if n in ('Foundation','AppKit') else 'A')+'/'+n for n in ('CoreFoundation','Foundation','CoreGraphics','ImageIO','AppKit','WebKit')]
+dylibs=['/usr/lib/libSystem.B.dylib','/usr/lib/libobjc.A.dylib']+['/System/Library/Frameworks/'+n+'.framework/Versions/'+('C' if n in ('Foundation','AppKit') else 'A')+'/'+n for n in ('CoreFoundation','Foundation','CoreGraphics','ImageIO','AppKit','WebKit','AVFoundation','AVKit')]
 def ordinal(sym):
+    if sym.startswith('AV'):return 9
     if sym.startswith('NS'):return 4
     if sym=='CFRelease':return 3
     if sym=='CGImageRelease':return 5
@@ -142,7 +143,7 @@ def link(arch,info,res):
     Path('build/'+arch+'.json').write_text(json.dumps(ns))
     return cpu,sub,image
 def bundle():
-    root=Path('dist/Кадр 2.4.app/Contents')
+    root=Path('dist/Kadr-2.5.app/Contents')
     for sub in ('MacOS','_CodeSignature','Resources'):(root/sub).mkdir(parents=True,exist_ok=True)
     plist=plistlib.loads(Path('src/Info.plist').read_bytes())
     info=plistlib.dumps(plist)

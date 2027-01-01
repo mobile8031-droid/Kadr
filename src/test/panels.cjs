@@ -13,6 +13,7 @@ const {pathToFileURL}=require('node:url');
  await p.addInitScript(()=>{
   let png;
   window.webkit={messageHandlers:{kadr:{async postMessage([cmd]){
+   if(cmd==='settingsGet')return ['ru','dark','no','yes'];
    if(cmd==='folder')return ['Альбом',['1.png','2.png','3.png'],'',1,true];
    if(cmd==='read'){
     if(!png){
@@ -73,7 +74,7 @@ const {pathToFileURL}=require('node:url');
   await p.waitForTimeout(75);
   const stage=await box('stage');
   assert.deepEqual(stage,{x:0,y:0,width,height});
-  for(const name of ['openMore','ordered','shuffled','playShow','delay','helpBtn','close','zoomIn','rotate','download','trash']){
+  for(const name of ['openMore','ordered','shuffled','playShow','delay','helpBtn','settingsBtn','close','zoomIn','rotate','download','trash','filterAll','filterPhoto','filterVideo']){
    const b=await box(name);
    assert.ok(b.x>=0 && b.y>=0 && b.x+b.width<=width && b.y+b.height<=height,JSON.stringify({name,b,width,height}));
   }

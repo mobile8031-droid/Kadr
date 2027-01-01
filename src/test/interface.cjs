@@ -40,18 +40,31 @@ const doc=Object.assign(new Element('doc'),{
   getElementById:name=>ids[name], body:new Element('body'),
   createDocumentFragment:()=>new Element('frag'),createElement:name=>new Element(name)
 });
-const calls=[],results=[];
+const calls=[],results=[],events=[];
+let heldRead=null;
+function holdNextRead(index){
+  let release;
+  const wait=new Promise(r=>release=r);
+  heldRead={index,wait};
+  return release;
+}
 const files=['Лето 11.png','Лето 3.png','Лето 2.png','Лето 1.png'];
 let album=22, pack=['Папка',files,'',album,true];
 const bridge={async postMessage(args){
   const [cmd,token,id,size]=args;
-  if(cmd==='ready')return 'Старая личная папка';
-  if(cmd==='save'||cmd==='resume')throw new Error('Unexpected session persistence');
-  if(cmd==='pending'||cmd==='forget')return null;
+  if(cmd==='settingsGet')return ['ru','dark','no','yes'];
+  events.push([cmd,id,size]);
+  if(cmd==='pending'||cmd==='ready'||cmd==='save'||cmd==='forget')return null;
   if(cmd==='folder'||cmd==='resume')return pack;
   assert.equal(token,album);
   assert.ok(files[id]);
-  if(cmd==='read'){assert.ok([220,8192,0].includes(size));return 'QQ=='}
+  if(cmd==='read'){
+    assert.ok([220,8192,0].includes(size));
+    if(size!==220 && heldRead && heldRead.index===id){
+      const gate=heldRead;heldRead=null;await gate.wait;
+    }
+    return 'QQ==';
+  }
   calls.push([cmd,id]);
   assert.ok(results.length,'unexpected file action');
   const r=results.shift();
@@ -74,12 +87,23 @@ const check=(file,number)=>{
 };
 (async()=>{
   execute(js);await tick();
-  assert.ok(!ids.home.hidden&&ids.resume.hidden&&execute("order.length")===0);
-  assert.equal(ids.againName.textContent,'');
+  if(process.argv.includes('--dates')){
+    pack.push(['2026-03-01','2026-02-01','2026-02-01','']);
+    await ids.open.click();await tick();
+    const sequence=()=>execute('order.map(i=>i.index).join(",")');
+    check(files[0],'1 из 4');
+    assert.equal(sequence(),'0,2,1,3');
+    ids.ordered.click();await tick();check(files[0],'3 из 4');
+    assert.equal(sequence(),'2,1,0,3');
+    ids.ordered.click();await tick();check(files[0],'4 из 4');
+    assert.equal(sequence(),'3,2,1,0');
+    ids.ordered.click();await tick();ids.next.click();await tick();check(files[2],'2 из 4');
+    console.log('PASS date order, ties, missing dates, name order, current item and navigation');
+    return;
+  }
   key('Delete');assert.equal(calls.length,0);
   await ids.open.click();await tick();check(files[3],'1 из 4');
   assert.equal(ids.strip.children.length,4);
-  assert.ok(ids.resume.hidden);
   if(process.argv.includes('--realtime')){
     ids.playShow.click();
     for(const seconds of [5,10,15]){
@@ -151,28 +175,74 @@ const check=(file,number)=>{
   const zoomed=layout();idle();assert.ok(quiet());doc.listeners.pointermove({buttons:0});
   assert.equal(layout(),zoomed);
   console.log('PASS: 2s timer, hover on both panels, keyboard, show/hide, strip, unchanged image position and zoom.');
-  ids.playShow.click();results.push('copied');
-  await ids.download.click();assert.deepEqual(calls.at(-1),['download',3]);
+  ids.playShow.click();
+  let resolveCopy;
+  results.push(new Promise(r=>resolveCopy=r));
+  const pendingCopy=ids.download.click();
+  assert.equal(ids.download.attributes['aria-busy'],'true');
+  assert.ok(ids.download.disabled && ids.trash.disabled);
+  await tick();
+  assert.equal(ids.download.attributes['aria-busy'],'true');
+  resolveCopy('copied');
+  await pendingCopy;assert.deepEqual(calls.at(-1),['download',3]);
+  assert.ok(!ids.download.hasAttribute('aria-busy') && !ids.download.disabled);
   stopped();assert.match(ids.toast.textContent,/Копия сохранена/);
+  results.push(null);
+  await ids.download.click();assert.ok(!ids.download.hasAttribute('aria-busy') && !ids.download.disabled);
   results.push(new Error('COPY'));await ids.download.click();assert.match(ids.toast.textContent,/Не удалось/);
+  assert.ok(!ids.download.hasAttribute('aria-busy') && !ids.download.disabled);
   key('ArrowRight');await tick();check(files[2],'2 из 4');
   const n=calls.length;
+  doc.hidden=true;key('Delete');doc.hidden=false;
+  ids.trash.listeners.click({target:ids.trash,detail:2});
+  let blocked=false;
+  key('Enter',{target:ids.trash,repeat:true,preventDefault(){blocked=true}});
+  assert.ok(blocked);
+  assert.equal(calls.length,n);
   ids.helpBtn.click();key('Delete');ids.helpClose.click();
   key('Delete',{repeat:true});key('Backspace',{metaKey:true});key('Backspace',{shiftKey:true});
   assert.equal(calls.length,n);
-  results.push(null);await ids.trash.click();check(files[2],'2 из 4');
+  results.push(null);await ids.trash.click();await new Promise(r=>setImmediate(r));check(files[2],'2 из 4');
   key('Delete');assert.equal(calls.length,n+1);
   await tick();
-  results.push(new Error('TRASH'));key('Backspace');await tick();check(files[2],'2 из 4');
+  const beforeError=execute("order");
+  let deny;
+  results.push(new Promise((_,reject)=>deny=reject));
+  key('Backspace');await tick();
+  assert.equal(ids.fileName.textContent,files[1]);
+  assert.equal(ids.photo.hidden,false);
+  assert.ok(ids.trash.disabled && ids.download.disabled);
+  assert.equal(execute("originals.length"),4);
+  deny(new Error('TRASH'));await tick();check(files[2],'2 из 4');
+  assert.equal(execute("order"),beforeError);
   assert.match(ids.toast.textContent,/Корзину/);
   results.push(new Error('CHANGED'));key('Delete');await tick();check(files[2],'2 из 4');
   assert.match(ids.toast.textContent,/изменился/);
   let finish;
+  const retained=execute("new Map(miniatures)");
+  const removed=execute("order[pos]");
+  assert.equal(retained.size,4);
+  events.length=0;
   results.push(new Promise(r=>finish=r));
   key('Delete');assert.ok(ids.trash.disabled&&ids.download.disabled);
   key('ArrowRight');key('Delete');ids.close.click();ids.trash.click();ids.shuffled.click();
-  assert.equal(ids.fileName.textContent,files[2]);assert.equal(calls.length,n+4);
+  await tick();
+  assert.equal(ids.fileName.textContent,files[1]);assert.equal(calls.length,n+4);
+  assert.equal(ids.photo.hidden,false);
+  assert.equal(execute("loadedItem===order[pos]"),true);
+  assert.equal(execute("originals.length"),4);
+  assert.ok(ids.trash.disabled&&ids.download.disabled);
+  assert.deepEqual(events.slice(0,2),[['trash',2,undefined],['read',1,0]]);
+  execute('savePosition()');assert.ok(!events.some(([cmd])=>cmd==='save'));
+  const loaded=ids.photo.src;
   finish('trashed');await tick();check(files[1],'2 из 3');
+  assert.equal(ids.photo.src,loaded);
+  assert.equal(events.filter(([cmd])=>cmd==='read').length,1);
+  assert.equal(execute("miniatures.size"),3);
+  assert.ok(!execute("miniatures").has(removed));
+  for(const [item,src] of retained)if(item!==removed)assert.equal(execute("miniatures").get(item),src);
+  assert.equal(execute('originals.length'),3);
+  console.log('PASS: neighbor visible while move pending, original restored on failure, no double read or premature save.');
   assert.equal(ids.strip.children.length,3);
   assert.deepEqual(calls.at(-1),['trash',2]);
   key('Delete',{repeat:true});key('Backspace',{repeat:true});assert.equal(calls.length,n+4);
@@ -187,6 +257,47 @@ const check=(file,number)=>{
   assert.ok(!ids.home.hidden&&ids.viewer.hidden&&ids.resume.hidden);
   assert.deepEqual(calls.slice(-2),[['trash',0],['trash',3]]);
   assert.equal(results.length,0);
+  assert.ok(!html.includes('после подтверждения'));
   assert.equal(execute('order.length'),0);assert.ok(!quiet());
   console.log('PASS: copy, errors, focus, cancellation, repeat guard, shuffled and ordered deletion, stable indexes, last photo.');
+  await ids.open.click();await tick();check(files[3],'1 из 4');
+  const late=holdNextRead(2);
+  results.push(new Error('TRASH'));key('Delete');await tick();
+  check(files[3],'1 из 4');assert.equal(heldRead,null);
+  const oldURL=ids.photo.src;
+  late();await tick();check(files[3],'1 из 4');
+  assert.equal(ids.photo.src,oldURL);
+  const slow=holdNextRead(2);
+  results.push('trashed');key('Delete');await tick();
+  assert.equal(ids.fileName.textContent,files[2]);
+  assert.ok(ids.photo.hidden && ids.trash.disabled && ids.download.disabled);
+  const seen=calls.length;
+  key('Backspace');ids.trash.click();assert.equal(calls.length,seen);
+  slow();await tick();check(files[2],'1 из 3');
+  console.log('PASS: stale read ignored on rollback, and deletion remains locked until the next image loads.');
+  if(process.argv.includes('--slow-trash')){
+    events.length=0;
+    const start=Date.now();
+    results.push(new Promise(r=>setTimeout(()=>r('trashed'),1600)));
+    const operation=ids.trash.click();await tick();
+    assert.equal(ids.fileName.textContent,files[1]);
+    assert.equal(ids.photo.hidden,false);
+    assert.equal(execute('fileBusy'),true);
+    assert.equal(execute('originals.length'),3);
+    await new Promise(r=>setTimeout(r,800));
+    assert.ok(ids.toast.textContent.includes(files[2]));
+    assert.match(ids.toast.textContent,/Перемещаю/);
+    assert.ok(ids.download.disabled && ids.trash.disabled);
+    assert.equal(events.filter(([cmd])=>cmd==='save').length,0);
+    key('Delete');ids.trash.click();key('Backspace');key('ArrowRight');
+    assert.equal(calls.length,seen+1);
+    await operation;check(files[1],'1 из 2');
+    assert.equal(calls.length,seen+1);
+    assert.ok(Date.now()-start>=1580);
+    assert.equal(events.filter(([cmd])=>cmd==='read').length,1);
+    assert.equal(events.filter(([cmd])=>cmd==='save').length,1);
+    assert.ok(ids.toast.textContent.includes(files[2]));
+    clock+=649;key('Delete');assert.equal(calls.length,seen+1);
+    console.log('PASS: simulated 1600ms Trash, neighbor loaded while pending, no extra moves and 650ms guard preserved.');
+  }
 })().catch(err=>{console.error(err);process.exitCode=1});

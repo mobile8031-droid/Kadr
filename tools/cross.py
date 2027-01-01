@@ -184,6 +184,52 @@ def abi(arm):
             args+=', ptr %config' if name=='makeView' else ', i64 15, i64 2, i8 signext 0'
         p+=('  ' if size else '  %v = ')+f'call {ret} %msg(ptr %obj, ptr %sel, '+args+')\n  ret '+('void' if size else 'ptr %v')+'\n}'
         result.append(p)
+    p='define internal void @layoutVideoView(ptr %obj,i64 %x,i64 %y,i64 %w,i64 %h) nounwind {\n'
+    p+='  %selreg = load volatile ptr, ptr '+importPtr('sel_registerName')+'\n'
+    p+='  %sel = call ptr %selreg(ptr '+literal('setFrame:')+')\n'
+    p+='  %msg = load volatile ptr, ptr '+importPtr('objc_msgSend')+'\n'
+    ty='{ double, double, double, double }'
+    for i,k in enumerate('xywh'):
+        p+=f'  %d{i} = uitofp i64 %{k} to double\n'
+        p+=f'  %r{i} = insertvalue {ty} '+('undef' if i==0 else f'%r{i-1}')+f', double %d{i}, {i}\n'
+    if arm:args=ty+' %r3'
+    else:
+        p+='  %rect = alloca '+ty+', align 8\n  store '+ty+' %r3, ptr %rect\n'
+        args='ptr byval('+ty+') align 8 %rect'
+    p+='  call void %msg(ptr %obj, ptr %sel, '+args+')\n  ret void\n}'
+    result.append(p)
+    def audio_helper(name,params,selector,body):
+        head=f'define internal {fun[name][0]} @{name}(ptr %obj{params}) nounwind {{\n'
+        head+='  %selreg = load volatile ptr, ptr '+importPtr('sel_registerName')+'\n'
+        head+='  %msg = load volatile ptr, ptr '+importPtr('objc_msgSend')+'\n'
+        if selector:head+='  %sel = call ptr %selreg(ptr '+literal(selector)+')\n'
+        result.append(head+body+'\n}')
+    audio_helper('audioMilliseconds',',ptr %name',None,
+        '  %strSel = call ptr %selreg(ptr '+literal('UTF8String')+')\n'
+        '  %namep = call ptr %msg(ptr %name, ptr %strSel)\n'
+        '  %sel = call ptr %selreg(ptr %namep)\n'
+        '  %seconds = call double %msg(ptr %obj, ptr %sel)\n'
+        '  %lo = fcmp oge double %seconds, 0.0\n'
+        '  %hi = fcmp olt double %seconds, 1.0e8\n'
+        '  %valid = and i1 %lo, %hi\n'
+        '  %safe = select i1 %valid, double %seconds, double 0.0\n'
+        '  %ms = fmul double %safe, 1000.0\n'
+        '  %value = fptoui double %ms to i64\n  ret i64 %value')
+    audio_helper('audioSetTime',',i64 %n','setCurrentTime:',
+        '  %d = uitofp i64 %n to double\n  %v = fdiv double %d, 1000.0\n'
+        '  call void %msg(ptr %obj, ptr %sel, double %v)\n  ret void')
+    audio_helper('audioSetVolume',',i64 %n','setVolume:',
+        '  %d = uitofp i64 %n to float\n  %v = fdiv float %d, 100.0\n'
+        '  call void %msg(ptr %obj, ptr %sel, float %v)\n  ret void')
+    audio_helper('audioWindow',',i8 %compact','setContentMinSize:',
+        '  %c = icmp ne i8 %compact, 0\n'
+        '  %minw = select i1 %c, double 360.0, double 640.0\n'
+        '  %minh = select i1 %c, double 400.0, double 420.0\n'
+        '  call void %msg(ptr %obj, ptr %sel, double %minw, double %minh)\n'
+        '  %size = call ptr %selreg(ptr '+literal('setContentSize:')+')\n'
+        '  %w = select i1 %c, double 460.0, double 1120.0\n'
+        '  %h = select i1 %c, double 440.0, double 750.0\n'
+        '  call void %msg(ptr %obj, ptr %size, double %w, double %h)\n  ret void')
     return '\n'.join(result)
 body='\n'.join(Generate(n).ir for n in tree.ext if isinstance(n,A.FuncDef))
 for arch in ['x86_64','arm64']:

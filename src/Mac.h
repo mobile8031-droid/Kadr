@@ -22,10 +22,12 @@ extern O const kCGImageSourceThumbnailMaxPixelSize;
 extern O const NSFileSystemNumber;
 extern O const NSFileSystemFileNumber;
 extern O const NSFileModificationDate;
+extern O const NSURLAddedToDirectoryDateKey;
 extern O const NSFileSize;
 extern O const NSFileType;
 extern O const NSFileTypeRegular;
 extern O const NSFileTypeDirectory;
+extern O const AVPlayerItemDidPlayToEndTimeNotification;
 
 #ifdef CODEGEN
 extern void objc_msgSend(void);
@@ -63,6 +65,11 @@ static void reply(O block,O result,O error);
 static O makeWindow(O o);
 static O makeView(O o,O configuration);
 static void minSize(O w);
+static W audioMilliseconds(O p,O selectorName);
+static void audioSetTime(O p,W ms);
+static void audioSetVolume(O p,W percent);
+static void audioWindow(O w,B compact);
+static void layoutVideoView(O v,W x,W y,W w,W h);
 #else
 typedef struct { double x,y,width,height; } Rect;
 typedef struct { double width,height; } Size;
@@ -77,6 +84,23 @@ static O makeWindow(O o){
 static O makeView(O o,O configuration){
     Rect frame = {0,0,1120,750};
     return msg(O,Rect,O)(o,sel("initWithFrame:configuration:"),frame,configuration);
+}
+static void layoutVideoView(O v,W x,W y,W w,W h){
+    Rect frame = {(double)x,(double)y,(double)w,(double)h};
+    msg(void,Rect)(v,sel("setFrame:"),frame);
+}
+static W audioMilliseconds(O p,O selectorName){
+    Text name=msg(Text)(selectorName,sel("UTF8String"));
+    double seconds=msg(double)(p,sel(name));
+    return seconds>=0 && seconds<100000000 ? (W)(seconds*1000) : 0;
+}
+static void audioSetTime(O p,W ms){msg(void,double)(p,sel("setCurrentTime:"),(double)ms/1000);}
+static void audioSetVolume(O p,W percent){msg(void,float)(p,sel("setVolume:"),(float)percent/100);}
+static void audioWindow(O w,B compact){
+    Size minimum={compact?360:640,compact?400:420};
+    Size target={compact?460:1120,compact?440:750};
+    msg(void,Size)(w,sel("setContentMinSize:"),minimum);
+    msg(void,Size)(w,sel("setContentSize:"),target);
 }
 static void minSize(O w){
     Size size = {640,420};

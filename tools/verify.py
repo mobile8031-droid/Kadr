@@ -3,7 +3,7 @@ import struct as st,hashlib,plistlib,json,sys
 def h(b):return hashlib.sha256(b).digest()
 def check(app):
     info=(app/'Info.plist').read_bytes()
-    pl=plistlib.loads(info);assert pl['CFBundleShortVersionString']=='2.4'
+    pl=plistlib.loads(info);assert pl['CFBundleShortVersionString']=='2.5'
     res=(app/'_CodeSignature/CodeResources').read_bytes()
     seal=plistlib.loads(res)
     for n,v in seal['files2'].items():
@@ -33,7 +33,7 @@ def check(app):
                     if name.rstrip(b"\0")==b'__text':code=(pos,pos+ss)
             if typ==12:libs.append(buf[p+24:p+length].rstrip(b'\0').split(b'/')[-1])
             p+=length
-        assert p==32+size and p<=code[0] and len(libs)==8
+        assert p==32+size and p<=code[0] and len(libs)==10
         entry=u('Q',load[0x80000028])[0]
         assert code[0]<=entry<code[1]
         assert u('II',load[50])==(1,12<<16)
@@ -62,6 +62,12 @@ def check(app):
         assert b'_trash' not in syms and b'_objc_msgSend' in syms
         assert b'trashItemAtURL:resultingItemURL:error:\x00' in buf and b'copyItemAtURL:toURL:error:\x00' in buf
         assert b'removeItemAt' not in buf
+        assert 'Переместить файл в Корзину?'.encode() in buf
+        assert b'Move file to Trash?' in buf and b'settingsGet\x00' in buf and b'settingsSet\x00' in buf
+        assert b'ALREADY_TRASHED' in buf
+        for key in (b'movePhoto:',b'finishMove:',b'performSelectorInBackground:withObject:',b'performSelectorOnMainThread:withObject:waitUntilDone:',b'replyToApplicationShouldTerminate:'):
+            assert key+b'\x00' in buf
+        assert 'Файл с таким именем уже есть'.encode() in buf
         cs,ln=u('2I',load[29]);assert cs+ln==l and cs%16==0
         sig=buf[cs:];magic,total,cnt,k,d,k2,r=st.unpack_from('>7I',sig)
         assert (magic,cnt,k,k2)==(0xfade0cc0,2,0,2)

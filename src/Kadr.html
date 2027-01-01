@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="dark">
-<title>Кадр · Просмотр фотографий</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23ffcf68'/%3E%3Cpath d='M6 27l9-13 6 8 4-5 6 10Z' fill='%231a1a1a'/%3E%3Ccircle cx='24' cy='10' r='3' fill='%231a1a1a'/%3E%3C/svg%3E">
+<title>Кадр · Фото и видео</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221024%22%20height%3D%221024%22%20viewBox%3D%220%200%20200%20200%22%3E%3Crect%20x%3D%227%22%20y%3D%229%22%20width%3D%22186%22%20height%3D%22186%22%20rx%3D%2243%22%20fill%3D%22%23b9bbbf%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%22186%22%20height%3D%22186%22%20rx%3D%2243%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23e1e2e5%22%20stroke-width%3D%220.7%22%2F%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%2249%22%20r%3D%2215%22%20fill%3D%22%23393c45%22%2F%3E%3Cpath%20d%3D%22M25%20129%2057%2090%2076%20101%20104%2058%20112%2069%20128%2077%20163%20120%20175%20144%2025%20144Z%22%20fill%3D%22%23b9bcc2%22%2F%3E%3Cpath%20d%3D%22M25%20151%2051%20115%2067%20103%2083%20126%20107%2099%20125%2082%20141%20113%20175%20151Z%22%20fill%3D%22%236d737d%22%2F%3E%3Cpath%20d%3D%22M25%20155%2056%20135%2082%20141%20105%20121%20132%20140%20175%20128V155Z%22%20fill%3D%22%23222431%22%2F%3E%3Cpath%20d%3D%22m104%2058%2024%2019%2013%2017-28-14-10%2015-12-17z%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
-:root{--accent:#ffd06d;--ink:#f6f5f2;--grey:#acaeb5;--line:#ffffff1a;--bg:#141518;--bar:#191a1d;--muted:#24252a;--edge:clamp(16px,2.4vw,36px)}
+:root{--accent:#f4f4f5;--accent-text:#f4f4f5;--focus:#ffffff;--button-hover:#ffffff0e;--button-press:#ffffff1a;--outline:#f4f4f5;--ink:#f6f5f2;--grey:#acaeb5;--line:#ffffff1a;--bg:#141518;--bar:#191a1d;--muted:#24252a;--edge:clamp(16px,2.4vw,36px)}
 body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;height:100vh;height:100dvh;display:flex;flex-direction:column}
 [hidden]{display:none!important}
 button{color:inherit;cursor:pointer;border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;font:inherit;font-weight:500;min-height:40px;padding:0 12px;border-radius:10px;transition:background .16s,color .16s,opacity .16s;flex-shrink:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:hover{background:#ffffff10;color:white}
 button:active{background:#ffffff20}
-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 button:disabled{opacity:.34;cursor:default}
 svg{display:block;flex-shrink:0}
 .i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
@@ -23,19 +23,19 @@ svg{display:block;flex-shrink:0}
 header,.brand,.row,.tools,.mode,.hotkeys,.caption,.short,.foot,.privacy{display:flex;align-items:center}
 header{height:74px;padding:0 var(--edge);gap:20px;justify-content:space-between;flex:none;position:relative;z-index:2}
 .brand{font-size:23px;font-weight:680;letter-spacing:-.7px;gap:10px;line-height:1}
-.logo{width:35px;height:35px;color:var(--accent)}
+.logo{width:35px;height:35px}
 .tools{gap:4px;justify-content:flex-end;color:#d4d5da}
 .icon{width:40px;padding:0;min-height:40px}
 .helpButton{font-size:14px}
 #helpBtn .i{width:23px}
-#home{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;background:radial-gradient(ellipse 42% 60% at 50% 34%,#29282c88,transparent)}
+#home{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;background:none}
 .landing{margin:auto 0;text-align:center;padding:24px 18px 34px;width:min(100%,760px);display:flex;flex-direction:column;align-items:center}
 .landscape{width:clamp(255px,min(53vh,74vw),424px);height:auto;overflow:visible;margin:0 0 clamp(16px,3.8vh,38px)}
 h1{font-size:clamp(27px,4.1vw,43px);line-height:1.14;font-weight:650;letter-spacing:-.038em;margin:0}
 .sub{color:#bec0c8;font-size:clamp(15px,1.65vw,18px);margin:14px 0 28px;letter-spacing:-.01em}
-.primary{min-height:55px;padding:0 28px;border-radius:14px;background:var(--accent);color:#281d08;font-size:17px;font-weight:650;gap:11px}
-.primary:hover{background:#ffde95;color:#201400}
-.primary:active{background:#f6bf55}
+.primary{min-height:55px;padding:0 28px;border-radius:14px;background:var(--muted);color:var(--ink);box-shadow:inset 0 0 0 1px var(--outline);font-size:17px;font-weight:650;gap:11px}
+.primary:hover{background:var(--button-hover);color:var(--ink)}
+.primary:active{background:var(--button-press)}
 .primary .i{width:23px;height:23px;stroke-width:1.9}
 .privacy{font-size:13px;color:var(--grey);gap:7px;justify-content:center;margin:18px 0 0}
 .privacy .i{height:15px;width:15px}
@@ -46,10 +46,10 @@ kbd{font:500 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif
 kbd:last-of-type{margin-right:4px}
 kbd .i{width:14px;height:14px}
 #resume{max-width:100%;margin-top:20px;gap:2px;justify-content:center;background:#ffffff09;border-radius:12px;padding:2px}
-#again{min-width:0;flex-shrink:1;max-width:375px;color:var(--accent);font-size:14px}
+#again{min-width:0;flex-shrink:1;max-width:375px;color:var(--ink);font-size:14px}
 .cut{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #againName{max-width:190px}
-#forget{color:#b3b4ba;width:36px}
+#forget{color:var(--grey);width:36px}
 #forget .i{width:16px}
 body.viewing header{background:var(--bar);border-bottom:1px solid var(--line);height:52px;padding:0 18px;gap:12px}
 body.viewing{background:#0c0d0f}
@@ -57,12 +57,12 @@ body.viewing .brand{display:none}
 body.viewing .helpLabel{display:none}
 #folder{min-width:0;flex:1;gap:5px}
 #openMore{max-width:100%;flex-shrink:1;min-width:0;font-size:15px;font-weight:570}
-#openMore .i:first-child{color:var(--accent)}
+#openMore .i:first-child{color:var(--accent-text)}
 #openMore .more{width:16px;color:var(--grey)}
 body.viewing .tools{flex:1}
 .mode{padding:4px;gap:2px;background:#0e0f12;border:1px solid #ffffff10;border-radius:13px}
 .mode button{min-height:34px;border-radius:9px;font-size:14px;gap:7px;color:#c0c2c9}
-.mode button[aria-pressed=true]{color:var(--accent);background:#333336;box-shadow:0 1px 5px #0004}
+.mode button[aria-pressed=true]{color:var(--ink);background:var(--muted);box-shadow:inset 0 0 0 1px var(--outline)}
 .mode .i{width:18px;height:18px}
 #viewer{min-height:0;flex:1;display:flex;flex-direction:column}
 #stage{flex:1;min-height:0;position:relative;overflow:hidden;isolation:isolate;touch-action:none}
@@ -71,8 +71,8 @@ body.viewing .tools{flex:1}
 #stage.big.drag #photo{cursor:grabbing}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:1px solid #ffffff35;background:#222428b8;color:#fff;box-shadow:0 2px 12px #0003;z-index:2}
 .nav .i{height:29px;width:29px;stroke-width:2}
-.nav:hover{background:var(--accent);color:#181511;border-color:transparent}
-.nav:active{background:#f7b536}
+.nav:hover{background:var(--muted);color:var(--ink);box-shadow:inset 0 0 0 1px var(--outline);border-color:transparent}
+.nav:active{background:var(--button-press)}
 #prev{left:var(--edge)}
 #next{right:var(--edge)}
 #message{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(430px,65%);text-align:center;line-height:1.6;color:#c8c9cd;pointer-events:none}
@@ -83,13 +83,13 @@ body.viewing .tools{flex:1}
 .caption .row{gap:5px}
 .caption .i{width:19px;height:19px}
 #titleBox{min-width:0;flex:1;gap:16px}
-#counter{font-size:14px;white-space:nowrap;color:var(--accent);font-variant-numeric:tabular-nums}
+#counter{font-size:14px;white-space:nowrap;color:var(--accent-text);font-variant-numeric:tabular-nums}
 #fileName{font-weight:550;font-size:15px;direction:ltr}
 #meta{font-size:13px;color:var(--grey);white-space:nowrap}
 #zoomTools{gap:2px;color:#d1d2d7}
 #scale{font-size:14px;padding:0 6px;min-width:64px;font-variant-numeric:tabular-nums}
 .divider{height:19px;width:1px;background:var(--line);margin:0 8px}
-#stripToggle[aria-pressed=true]{color:var(--accent)}
+#stripToggle[aria-pressed=true]{color:var(--ink);background:var(--muted);box-shadow:inset 0 0 0 1px var(--outline)}
 #strip{display:flex;align-items:center;justify-content:center;gap:8px;overflow:hidden;height:68px;padding:1px 8px 3px}
 .thumb{height:64px;width:76px;padding:3px;overflow:hidden;border:2px solid transparent;border-radius:10px;position:relative;background:#ffffff04}
 .thumb img{width:100%;height:100%;object-fit:cover;border-radius:5px;opacity:.73}
@@ -105,7 +105,7 @@ dialog p{font-size:14px;color:#c2c3ca;margin:12px 0;line-height:1.55}
 .hint{font-size:14px;min-height:43px;border-bottom:1px solid var(--line)}
 .hint span:last-child{display:flex;gap:4px;align-items:center;color:#ddd}
 .hint kbd:last-child{margin:0}
-#veil{position:fixed;inset:10px;z-index:8;display:grid;place-items:center;pointer-events:none;border:2px dashed var(--accent);background:#1d1c1bed;backdrop-filter:blur(10px);border-radius:20px;color:var(--accent);font-size:24px;font-weight:550;text-align:center}
+#veil{position:fixed;inset:10px;z-index:8;display:grid;place-items:center;pointer-events:none;border:2px dashed var(--accent);background:#1d1c1bed;backdrop-filter:blur(10px);border-radius:20px;color:var(--accent-text);font-size:24px;font-weight:550;text-align:center}
 #toast{position:fixed;bottom:clamp(42px,10vh,90px);left:50%;z-index:5;transform:translateX(-50%);background:#323338f9;color:#fff;border-radius:13px;padding:13px 20px;max-width:min(90%,560px);width:max-content;box-shadow:0 4px 28px #0006;text-align:center;font-size:15px;pointer-events:none;border:1px solid #ffffff15}
 #busy{position:fixed;top:0;left:0;right:0;height:3px;z-index:6;background:var(--accent)}
 @media(max-width:850px){
@@ -143,10 +143,10 @@ body.viewing .tools{flex:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #fileActions{gap:8px;flex-shrink:0;border-left:1px solid var(--line);padding-left:14px}
 #fileActions button{min-height:36px;font-size:14px;gap:7px;border-radius:9px;font-weight:600;white-space:nowrap}
-#download{background:var(--accent);color:#281d08}
-#download:hover:enabled{background:#ffdf9a}
-#trash{background:#ff908615;color:#ffaba2}
-#trash:hover:enabled{background:#ff857c2b;color:#ffc2bc}
+#download{background:var(--muted);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+#download:hover:enabled{background:#34353a;color:var(--ink)}
+#trash{background:var(--muted);color:#ff918b;box-shadow:inset 0 0 0 1px var(--line)}
+#trash:hover:enabled{background:#3b292c;color:#ffaaa4}
 #fileActions .i{stroke-width:1.9;width:18px;height:18px}
 #toast{overflow-wrap:anywhere;max-height:55vh;overflow:hidden}
 @media(max-width:980px){#meta{display:none}#titleBox{gap:9px}#fileActions{padding-left:8px;gap:6px}#fileActions button{padding:0 9px}}
@@ -165,8 +165,6 @@ body.viewing header{top:0}
 body.viewing .bar{bottom:0}
 body.viewing #meta{color:#dedee4}
 body.viewing .tools,body.viewing #zoomTools{color:#f3f4f6}
-body.viewing #trash{background:rgba(67,21,24,.8);color:#ffc0bf}
-body.viewing #trash:hover:enabled{background:#713034;color:#fff}
 body.viewing.quiet header,body.viewing.quiet .bar{opacity:0;pointer-events:none}
 body.viewing.quiet header{transform:translateY(-8px)}
 body.viewing.quiet .bar{transform:translateY(8px)}
@@ -177,10 +175,10 @@ body.viewing #toast{bottom:min(36vh,148px)}
 }
 /* Slideshow controls keep a stable width when toggled. */
 #showTools{display:flex;align-items:center;gap:4px;margin-right:5px}
-#playShow{font-size:14px;font-weight:600;color:var(--accent);background:#ffd06d19;
+#playShow{font-size:14px;font-weight:600;color:var(--ink);background:var(--muted);
   gap:6px;min-height:36px;width:129px;padding:0 6px;white-space:nowrap}
-#playShow:hover{background:#ffd06d30}
-#playShow[aria-pressed=true]{color:#241b09;background:var(--accent)}
+#playShow:hover{background:#34353a}
+#playShow[aria-pressed=true]{color:var(--ink);background:var(--muted);box-shadow:inset 0 0 0 1px var(--outline)}
 #playShow .i{height:17px;width:17px;fill:currentColor;stroke:none}
 #delayBox{position:relative;display:flex;align-items:center}
 #delayBox .i{position:absolute;right:5px;width:15px;height:15px;pointer-events:none}
@@ -188,7 +186,7 @@ body.viewing #toast{bottom:min(36vh,148px)}
   color:#fafafa;background:#ffffff10;border:1px solid #ffffff24;border-radius:9px;
   padding:0 20px 0 8px;height:36px;min-width:63px;cursor:pointer}
 #delay:hover{background:#ffffff20}
-#delay:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#delay:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 #delay option{background:#24252a;color:white}
 body.viewing #folder{min-width:82px}
 @media(min-width:701px) and (max-width:970px){
@@ -196,10 +194,160 @@ body.viewing #folder{min-width:82px}
   body.viewing .mode button{min-width:40px}
 }
 @media(max-width:520px){#playShow{width:37px}#showLabel{display:none}}
+/* Native AVPlayerView occupies only this space, leaving both navigation
+   arrows and the bottom/top controls reachable at all times. */
+body.video #toast{bottom:8px}
+body.video #topBar,body.video #bottomBar{opacity:1;transform:none;pointer-events:auto}
+body.video #zoomIn,body.video #zoomOut,body.video #scale,body.video #rotate{display:none}
+#videoSurface{position:absolute;background:#08090b;border-radius:4px;overflow:hidden}
+#localVideo{width:100%;height:100%;object-fit:contain}
+#videoPlay{font-size:13px;color:var(--accent-text);white-space:nowrap}
+.thumb.videoThumb{display:flex;flex-direction:column;justify-content:center;gap:3px;color:var(--accent-text);font-size:12px;background:var(--muted)}
+.thumb.videoThumb .i{height:20px;width:20px;fill:currentColor;stroke:none}
+/* Media filter, compact enough to share the caption row. */
+#mediaFilters{display:inline-flex;align-items:center;gap:2px;flex-shrink:0;padding:2px;border-radius:10px;background:#0e0f12;border:1px solid #ffffff18}
+#mediaFilters button{min-height:30px;padding:0 10px;border-radius:7px;font-size:13px;color:#c0c2c9}
+#mediaFilters button[aria-pressed=true]{color:var(--ink);background:var(--muted);box-shadow:inset 0 0 0 1px var(--outline)}
+@media(max-width:980px){#mediaFilters button{padding:0 6px}}
+@media(max-width:700px){#mediaFilters{order:2}#fileActions{order:4}}
+@media(max-width:475px){#mediaFilters{margin:auto}}
+/* Preferences and light appearance. Photo pixels are never filtered. */
+#settingsDialog{width:min(440px,93vw)}
+.settingsField{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.settingsField select{max-width:52%;background:#ffffff10;color:var(--ink);border:1px solid #ffffff24;border-radius:8px;padding:7px 8px;font:inherit}
+.settingsField option{background:var(--bar);color:var(--ink)}
+.settingsField input{accent-color:var(--accent);width:19px;height:19px;flex-shrink:0}
+#settingsDone{background:var(--muted);color:var(--ink);box-shadow:inset 0 0 0 1px var(--outline);width:100%;margin-top:16px}
+#settingsBtn .i{width:22px;height:22px}
+body.light{--accent:#303237;--accent-text:#303237;--focus:#303237;--button-hover:#0000000c;--button-press:#00000016;--outline:#303237;--ink:#202124;--grey:#62636a;--line:#00000020;--bg:#f4f4f6;--bar:#ffffff;--muted:#e8e8ec;background:var(--bg);color:var(--ink);color-scheme:light}
+body.light.viewing{background:#e5e5e8}
+body.light #home{background:none}
+body.light .sub,body.light .tools,body.light #zoomTools,body.light #meta,body.light .privacy,body.light .hotkeys{color:#55565d}
+body.light.viewing header,body.light.viewing .bar{background:rgba(248,248,250,.94);color:var(--ink);border-color:#0000001c}
+body.light.viewing .tools,body.light.viewing #zoomTools,body.light.viewing #meta{color:#55565d}
+body.light .mode,body.light #mediaFilters{background:#eeeeF1;border-color:#00000016}
+body.light .mode button,body.light #mediaFilters button{color:#55565d}
+body.light .mode button[aria-pressed=true],body.light #mediaFilters button[aria-pressed=true]{background:var(--muted);color:var(--ink);box-shadow:inset 0 0 0 1px var(--outline)}
+body.light button:hover{background:#0000000c;color:#161719}
+body.light button:active{background:#00000018}
+body.light #delay,body.light .settingsField select{background:#fff;color:#333;border-color:#00000024}
+body.light #delay option{background:#fff;color:#333}
+body.light #playShow{color:var(--ink);background:var(--muted)}
+body.light #playShow:hover{background:#dedee3}
+body.light #playShow[aria-pressed=true],body.light #settingsDone,body.light .primary{background:var(--muted);color:var(--ink);box-shadow:inset 0 0 0 1px var(--outline)}
+body.light .primary:hover,body.light #settingsDone:hover{background:var(--button-hover)}
+body.light #download{background:#fff;color:var(--ink)}
+body.light #download:hover:enabled{background:#e8e8ec;color:var(--ink)}
+body.light #trash{background:#fff;color:#a82026}
+body.light #trash:hover:enabled{background:#fbeeee;color:#8e2020}
+body.light .nav{background:#ffffffe3;color:#292a2d;border-color:#00000020}
+body.light .nav:hover{background:var(--muted);color:var(--ink);box-shadow:inset 0 0 0 1px var(--outline)}
+body.light .thumb{background:#00000009}
+body.light .thumb.videoThumb{background:var(--muted);color:var(--accent-text)}
+body.light .thumb[aria-current=true]{box-shadow:0 0 0 1px #62636a inset}
+body.light dialog{background:#fff;color:var(--ink);border-color:#00000020}
+body.light dialog p,body.light .hint span:last-child{color:#505158}
+body.light kbd{background:#eee;border-color:#00000020;color:#444}
+body.light #message{color:#5d5e66}
+body.light #toast{background:#fff;color:#25262a;border-color:#00000015}
+body.light #veil{background:#fffffff2;color:var(--ink);border-color:var(--focus)}
+@media(min-width:701px) and (max-width:1070px){body.viewing .mode span{display:none}body.viewing .mode button{min-width:40px}}
+
+/* Selected controls retain a neutral outline in both themes. */
+.mode button[aria-pressed=true]:hover,#mediaFilters button[aria-pressed=true]:hover,
+#stripToggle[aria-pressed=true]:hover,#playShow[aria-pressed=true]:hover,
+body.light #playShow[aria-pressed=true]:hover{background:var(--button-hover);color:var(--ink)}
+.mode button[aria-pressed=true]:active,#mediaFilters button[aria-pressed=true]:active,
+#stripToggle[aria-pressed=true]:active,#playShow[aria-pressed=true]:active,
+body.light #playShow[aria-pressed=true]:active{background:var(--button-press);color:var(--ink)}
+body.light .mode button[aria-pressed=true]:hover,body.light #mediaFilters button[aria-pressed=true]:hover{background:var(--button-hover);color:var(--ink)}
+body.light .mode button[aria-pressed=true]:active,body.light #mediaFilters button[aria-pressed=true]:active{background:var(--button-press);color:var(--ink)}
+body.light #settingsDone:hover{color:var(--ink)}
+/* Copy is an action, not a selected mode. Show the outline only during an active request. */
+#download:active:enabled,body.light #download:active:enabled,
+#download[aria-busy=true],body.light #download[aria-busy=true]{background:var(--muted);color:var(--ink);box-shadow:inset 0 0 0 1px var(--outline);opacity:1;cursor:default}
+
+/* Audio workspace: visible controls, collapsible playlist, responsive mini-player. */
+body.audio #topBar,body.audio #bottomBar{position:relative;opacity:1;transform:none;pointer-events:auto;background:var(--bar);color:var(--ink)}
+body.audio #showTools,body.audio #zoomTools,body.audio #strip,body.audio .nav{display:none!important}
+body.audio #stage{touch-action:auto}
+#audioSurface{display:flex;height:100%;padding:14px;gap:14px;min-height:0;background:var(--bg)}
+#audioListPanel{flex:0 0 34%;max-width:330px;min-width:190px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:var(--bar);overflow:hidden}
+.audioListHead{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;gap:8px;font-size:13px;font-weight:600}
+#audioSearch{margin:0 10px 8px;padding:8px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:inherit;font-size:13px;min-width:0}
+#audioList{min-height:0;overflow:auto;flex:1;padding:2px 6px 6px;touch-action:pan-y}
+.audioTrack{width:100%;justify-content:flex-start;min-height:38px;gap:9px;padding:4px 9px;border-radius:7px;font-size:13px;text-align:left}
+.audioTrack .cut{flex:1}
+.audioTrack[aria-current=true]{background:var(--muted);color:var(--ink);box-shadow:inset 0 0 0 1px var(--outline)}
+.audioTrack[aria-current=true]:hover{background:var(--button-hover);color:var(--ink)}
+#audioMain{display:flex;flex:1;min-width:0;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:var(--bar);padding:clamp(12px,2.4vw,30px);justify-content:center;gap:20px;position:relative;overflow:auto}
+.audioTop{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-shrink:0}
+.audioTop button{min-height:32px;font-size:12px;background:var(--muted)}
+.audioInfo{display:flex;align-items:center;gap:clamp(16px,3vw,34px);min-width:0}
+#audioArt{width:clamp(80px,16vw,180px);aspect-ratio:1;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#34363c,#24252a);color:var(--accent);display:grid;place-items:center;flex:none}
+#audioArt{overflow:hidden}#audioArtImage{width:100%;height:100%;object-fit:cover}#audioArt .i{width:45%;height:45%;stroke-width:1.3}
+.audioDetails{min-width:0;flex:1}
+#audioTitle{font-size:clamp(20px,3vw,32px);font-weight:650;margin:0;overflow-wrap:anywhere;line-height:1.18}
+#audioFormat,#audioStatus{color:var(--grey);font-size:13px;margin:6px 0}
+.audioSeek{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--grey);font-variant-numeric:tabular-nums}
+.audioSeek input{flex:1;min-width:0}
+#audioSurface input[type=range]{accent-color:var(--accent);cursor:pointer}
+.audioTransport{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.audioButtons,.audioVolumeBox{display:flex;align-items:center;gap:5px}
+.audioButtons button{width:38px;min-height:38px;padding:0}
+#audioPause{width:52px;height:52px;border-radius:50%;background:var(--muted);color:var(--ink);box-shadow:inset 0 0 0 1px var(--outline)}
+#audioPause .i{width:23px;height:23px}
+#audioPause:hover,body.light #audioPause:hover{background:var(--button-hover);color:var(--ink)}
+body.light #audioPause,body.light #audioRepeat[aria-pressed=true],body.light #audioShuffle[aria-pressed=true],body.light .audioTrack[aria-current=true]{background:var(--muted);color:var(--ink);box-shadow:inset 0 0 0 1px var(--outline)}
+body.light .audioTrack[aria-current=true]:hover{background:var(--button-hover);color:var(--ink)}
+#audioRepeat[aria-pressed=true],#audioShuffle[aria-pressed=true]{color:var(--ink);background:var(--muted);box-shadow:inset 0 0 0 1px var(--outline)}
+#audioVolume{width:94px}
+body.audio #titleBox{flex-basis:auto;justify-content:flex-start}
+body.audio .caption{height:auto;min-height:48px;flex-wrap:wrap}
+body.audio #message{z-index:4;background:var(--bar);padding:18px;border-radius:12px}
+body.audioCompact #topBar,body.audioCompact #bottomBar,body.audioCompact #audioListPanel,body.audioCompact #audioListToggle{display:none!important}
+body.audioCompact #audioSurface{padding:8px}
+body.audioCompact #audioMain{padding:12px 20px;gap:12px;justify-content:space-between}
+body.audioCompact .audioTop{justify-content:flex-end}
+body.audioCompact .audioInfo{flex-direction:column;text-align:center;gap:9px;min-height:0;flex-shrink:0}
+body.audioCompact #audioArt{width:clamp(90px,31vw,138px);max-width:100%;margin:auto}
+body.audioCompact .audioDetails{width:100%;flex:none;min-width:0}
+body.audioCompact #audioTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.audioCompact #audioFormat{margin:4px 0 0}
+body.audioCompact #audioStatus:empty{display:none}
+body.audioCompact .audioSeek{flex-shrink:0}
+body.audioCompact .audioTransport{flex-direction:column;justify-content:center;gap:6px;flex-shrink:0}
+body.audioCompact .audioButtons{justify-content:center;gap:8px}
+body.audioCompact #audioVolume{width:114px}
+body.audioCompact #audioVolume:focus-visible{outline:2px solid var(--focus)}
+body.light #audioArt{background:linear-gradient(145deg,#dedee4,#f2f2f5);color:var(--ink)}
+@media(max-height:410px){body.audioCompact #audioArt{width:100px}body.audioCompact #audioMain{gap:7px;padding:8px 18px}body.audioCompact .audioInfo{gap:6px}}
+
+body.audioCompact #audioTitle{font-size:19px}
+body.audioCompact #audioStatus{margin:2px 0}
+body.audioCompact #audioPause{width:48px;height:48px}
+@media(max-width:800px){#audioSurface{gap:8px;padding:8px}#audioListPanel{min-width:180px}#audioMain{gap:12px;padding:12px}#audioVolume{width:68px}}
+
+/* Kadr 2.5 — Panorama. The photographs themselves are never recolored. */
+body{background:var(--bg)}
+.landscape{width:clamp(112px,min(26vh,42vw),184px);margin:0 0 18px}
+.landing h1{font-size:clamp(28px,4.2vw,40px);font-weight:700;letter-spacing:.025em}
+.landing .sub{margin:12px 0 24px}
+.primary,body.light .primary,#settingsDone,body.light #settingsDone{background:var(--muted);color:var(--ink);box-shadow:inset 0 0 0 1px var(--outline)}
+.primary:hover,body.light .primary:hover,#settingsDone:hover,body.light #settingsDone:hover{background:var(--button-hover);color:var(--ink)}
+.primary:active,body.light .primary:active{background:var(--button-press)}
+#home .landscape{filter:drop-shadow(0 3px 9px #00000014)}
+body.light .thumb[aria-current=true]{border-color:var(--outline);box-shadow:none}
+.thumb[aria-current=true]{border-color:var(--outline)}
+#download[aria-busy=true],body.light #download[aria-busy=true],#download:active:enabled,body.light #download:active:enabled{box-shadow:inset 0 0 0 1px var(--outline);background:var(--muted);color:var(--ink)}
+#audioPause:active,body.light #audioPause:active{background:var(--button-press)}
+#audioSurface input[type=range]{accent-color:var(--accent)}
+@media(max-height:570px){.landscape{width:min(27vh,124px);margin-bottom:10px}.landing .sub{margin:7px 0 14px}.landing h1{font-size:26px}}
 </style>
 </head>
 <body>
 <svg id="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 19V6a2 2 0 0 1 2-2h4l2.5 3H19a2 2 0 0 1 2 2v2"/><path d="M3 18.5 5 11h17l-2 7.5a2 2 0 0 1-2 1.5H5a2 2 0 0 1-2-1.5Z"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 4.7Q5 2.4 7 3.6L20 11Q21.7 12 20 13L7 20.4Q5 21.6 5 19.3Z"/></symbol>
 <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></symbol>
@@ -221,15 +369,16 @@ body.viewing #folder{min-width:82px}
 <symbol id="i-strip" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 14h20M9 14v6M15 14v6"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5.5 6l1 13a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M10 3h4l.6 2.5 2 .9 2.2-1.3 2 3.5-1.8 1.8v2.2l1.8 1.8-2 3.5-2.2-1.3-2 .9-.6 2.5h-4l-.6-2.5-2-.9L5.2 18l-2-3.5L5 12.7v-2.2L3.2 8.7l2-3.5 2.2 1.3 2-.9Z"/></symbol>
 </svg>
 <header id="topBar">
  <div class="brand">
-  <svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="10" fill="currentColor"/><circle cx="23.5" cy="11.5" r="3.5" fill="#222123"/><path d="M5.5 25.6 14 12.8Q15.1 11.1 16.3 13L22 22l2.9-4q1-1.5 2 .1l4.3 7.5Q32 27 30 27H6.5q-2 0-1-1.4Z" fill="#222123"/></svg>
+  <svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><rect x="7" y="9" width="186" height="186" rx="43" fill="#b9bbbf"/><rect x="7" y="5" width="186" height="186" rx="43" fill="#ffffff" stroke="#e1e2e5" stroke-width="0.7"/><circle cx="139" cy="49" r="15" fill="#393c45"/><path d="M25 129 57 90 76 101 104 58 112 69 128 77 163 120 175 144 25 144Z" fill="#b9bcc2"/><path d="M25 151 51 115 67 103 83 126 107 99 125 82 141 113 175 151Z" fill="#6d737d"/><path d="M25 155 56 135 82 141 105 121 132 140 175 128V155Z" fill="#222431"/><path d="m104 58 24 19 13 17-28-14-10 15-12-17z" fill="#ffffff"/></svg>
   Кадр
  </div>
  <div id="folder" class="row" hidden><button id="openMore" title="Открыть другую папку (O)" aria-label="Открыть другую папку"><svg class="i"><use href="#i-folder"/></svg><span id="folderName" class="cut" dir="auto"></span><svg class="i more"><use href="#i-down"/></svg></button></div>
- <div class="mode" id="modes" role="group" aria-label="Порядок фотографий" hidden>
-  <button id="ordered" aria-pressed="true" aria-label="По порядку" title="По имени файла (S)"><svg class="i"><use href="#i-list"/></svg><span>По порядку</span></button>
+ <div class="mode" id="modes" role="group" aria-label="Порядок файлов" hidden>
+  <button id="ordered" aria-pressed="true" aria-label="По порядку" title="Изменить сортировку"><svg class="i"><use href="#i-list"/></svg><span>По порядку</span></button>
   <button id="shuffled" aria-pressed="false" aria-label="Вразнобой" title="Перемешать без повторов (S)"><svg class="i"><use href="#i-shuffle"/></svg><span>Вразнобой</span></button>
  </div>
  <div class="tools">
@@ -243,74 +392,19 @@ body.viewing #folder{min-width:82px}
    </label>
   </div>
   <button id="helpBtn" class="helpButton" aria-label="Управление" title="Управление (?)"><svg class="i"><use href="#i-keys"/></svg><span class="helpLabel">Управление</span></button>
+  <button id="settingsBtn" class="icon" title="Настройки" aria-label="Настройки"><svg class="i"><use href="#i-settings"/></svg></button>
   <button id="full" class="icon" title="На весь экран (F)" aria-label="На весь экран"><svg class="i"><use id="fullIcon" href="#i-full"/></svg></button>
   <button id="close" class="icon" hidden title="Закрыть папку" aria-label="Закрыть папку"><svg class="i"><use href="#i-close"/></svg></button>
  </div>
 </header>
 <main id="home">
  <section class="landing">
-  <svg class="landscape" viewBox="0 0 448 225" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-   <defs>
-    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#635398"/><stop offset=".32" stop-color="#ce7b97"/><stop offset=".62" stop-color="#ffb57e"/><stop offset="1" stop-color="#ffe2a3"/></linearGradient>
-    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#ffb17a"/><stop offset=".4" stop-color="#bd7492"/><stop offset="1" stop-color="#504375"/></linearGradient>
-    <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#83cbd6"/><stop offset="1" stop-color="#fee4ae"/></linearGradient>
-    <linearGradient id="gold" x2=".35" y2="1"><stop stop-color="#ec9565"/><stop offset="1" stop-color="#ffe4a0"/></linearGradient>
-    <clipPath id="window"><rect width="214" height="151" rx="6"/></clipPath>
-    <g id="tree"><path d="M0 0-5-1-2-5-5-4-1.6-10-4-9-1-14-2-14 0-21 2-14 1-14 4-9 2-10 5-4 2-5 5-1Z" fill="currentColor"/></g>
-    <filter id="shade" x="-.4" y="-.4" width="1.8" height="2.1"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#02030c" flood-opacity=".5"/></filter>
-   </defs>
-   <g transform="translate(24 56) rotate(-13 97 71) scale(.9)" filter="url(#shade)">
-    <rect x="-7" y="-7" width="228" height="165" rx="12" fill="#e1e2db"/>
-    <g clip-path="url(#window)">
-     <path fill="url(#mist)" d="M0 0h214v151H0z"/>
-     <path d="m0 90 23-25 7 3 26-40 15 13 9 2 24 31 63 3v74H0Z" fill="#67949c"/>
-     <path d="m28 68 28-40 16 15 7-1 16 20-23-8-7-8-6 10-6-4-9 12 3-13Z" fill="#f3f1e4"/>
-     <path d="m0 61 19 11 8 13 23 12 38-23 23 17v60H0" fill="#3f7b86"/>
-     <path d="M0 109q44-22 135-3v45H0" fill="#458997"/>
-     <path d="M4 125h34m10-13h12m-27 21h41m-4-15h25" stroke="#90c8c0"/>
-     <path d="m0 103 29 5 15 10-17 1 11 17 36 15H0Z" fill="#194b57"/>
-     <g color="#194b57"><use href="#tree" transform="translate(7 109) scale(2.4)"/><use href="#tree" transform="translate(18 110) scale(1.7)"/><use href="#tree" transform="translate(25 115) scale(1.2)"/><use href="#tree" x="32" y="116"/></g>
-    </g>
-   </g>
-   <g transform="translate(232 56) rotate(13 97 71) scale(.9)" filter="url(#shade)">
-    <rect x="-7" y="-7" width="228" height="165" rx="12" fill="#efe9d9"/>
-    <g clip-path="url(#window)">
-     <path d="M0 0h214v151H0Z" fill="url(#gold)"/>
-     <circle cx="171" cy="50" r="22" fill="#ffefb5"/>
-     <path d="M0 87Q50 36 112 74T214 62V151H0Z" fill="#d88255"/>
-     <path d="M0 82Q66 104 138 77T214 84V151H0Z" fill="#b75640"/>
-     <path d="M0 74Q112 57 157 102T214 111V151H0Z" fill="#e89952"/>
-     <path d="M0 112q99 31 147-1t67-16v56H0Z" fill="#873f3c"/>
-     <path d="M0 128q164-30 214 8v15H0Z" fill="#552f3d"/>
-     <g fill="#603339"><ellipse cx="176" cy="89" rx="3.3" ry="15"/><ellipse cx="188" cy="84" rx="3" ry="17"/><ellipse cx="198" cy="84" rx="2.3" ry="12"/></g>
-    </g>
-   </g>
-   <g transform="translate(103 18) scale(1.13)" filter="url(#shade)">
-    <rect x="-7" y="-7" width="228" height="165" rx="12" fill="#fff9eb"/>
-    <g clip-path="url(#window)">
-     <path fill="url(#sky)" d="M0 0h214v151H0z"/>
-     <circle cx="116" cy="65" r="26" fill="#ffe4a0"/>
-     <path d="M0 80 37 61l7 3 19-9 28 16 6-1 24 11 15-6 8 1 37-24 33 12v45H0Z" fill="#b55e76"/>
-     <path d="M0 48 30 55l15 19 8-3 15 11 10-1 23 8 18 2 26-7 11 1 21-16 12-1 25-16v64H0Z" fill="#77466b"/>
-     <path d="M0 74q51 9 62 17l45 4 43-4q48-25 64-12v35H0Z" fill="#49395f"/>
-     <path fill="url(#sea)" d="M0 95h214v56H0Z"/>
-     <path d="M95 97h41l-35 2 25 1-20 1 25 2-34 2h26l-1 1-14 2 20 1-18 2 12 1-21 1 12 1 6 2 10 1h-23l10 3-12 1h21l-17 1 6 2h7l-9 1 14 2h-19l7 1Z" fill="#ffcf89"/>
-     <path d="M68 100h19m-6 6h13m40 0h16m-64 4h13m-11 13h8m36-8h8m-7 6h16m-34 12h8" stroke="#ffb581" stroke-width=".8"/>
-     <path d="M0 88q48 9 74 12l18 1-55 6L0 120ZM214 84q-12 4-36 13l-35 4 37 3 34-1Z" fill="#302b4e"/>
-     <g fill="#201e39" color="#201e39">
-      <path d="M0 86 31 108l26 7 11 9 18 2 10 5-47-1 73 21H0ZM214 83l-29 23-14 3-6 4-33 4 25 3-7 3-23 5 18 1-12 8-42 14h123Z"/>
-      <use href="#tree" transform="translate(7 107) scale(3.4)"/><use href="#tree" transform="translate(21 110) scale(2.6)"/><use href="#tree" transform="translate(32 113) scale(1.7)"/><use href="#tree" transform="translate(42 116) scale(2)"/><use href="#tree" transform="translate(50 116) scale(1.2)"/><use href="#tree" x="60" y="120"/><use href="#tree" transform="translate(66 124) scale(.8)"/>
-      <use href="#tree" transform="translate(211 106) scale(3.9)"/><use href="#tree" transform="translate(199 105) scale(2.3)"/><use href="#tree" transform="translate(190 107) scale(2.8)"/><use href="#tree" transform="translate(180 110) scale(1.6)"/><use href="#tree" x="171" y="111"/><use href="#tree" x="165" y="115"/>
-     </g>
-     <g fill="none" stroke="#573858" stroke-width="1.1" stroke-linecap="round"><path d="M54 31q4-1 7 3 2-5 7-5M73 40q3-1 5 2 2-4 5-4M66 21q3-1 5 1 1-3 4-3"/></g>
-    </g>
-   </g>
-  </svg>
-  <h1>Выберите папку с фото</h1>
-  <p class="sub">Выберите папку в Finder или перетащите её сюда.</p>
+  <svg class="landscape" viewBox="0 0 200 200" aria-hidden="true"><rect x="7" y="9" width="186" height="186" rx="43" fill="#b9bbbf"/><rect x="7" y="5" width="186" height="186" rx="43" fill="#ffffff" stroke="#e1e2e5" stroke-width="0.7"/><circle cx="139" cy="49" r="15" fill="#393c45"/><path d="M25 129 57 90 76 101 104 58 112 69 128 77 163 120 175 144 25 144Z" fill="#b9bcc2"/><path d="M25 151 51 115 67 103 83 126 107 99 125 82 141 113 175 151Z" fill="#6d737d"/><path d="M25 155 56 135 82 141 105 121 132 140 175 128V155Z" fill="#222431"/><path d="m104 58 24 19 13 17-28-14-10 15-12-17z" fill="#ffffff"/></svg>
+  <h1>Kadr</h1>
+  <p class="sub">Выберите папку с фото, видео и аудио</p>
   <button id="open" class="primary"><svg class="i"><use href="#i-folder"/></svg>Открыть папку</button>
   <div id="resume" class="row" hidden><button id="again" title="Открыть последнюю папку"><span>Продолжить</span><span id="againName" class="cut" dir="auto"></span></button><button id="forget" class="icon" title="Забыть папку" aria-label="Забыть папку"><svg class="i"><use href="#i-close"/></svg></button></div>
-  <div class="privacy"><svg class="i"><use href="#i-lock"/></svg>Снимки остаются на Mac</div>
+  <div class="privacy"><svg class="i"><use href="#i-lock"/></svg>Файлы остаются на Mac</div>
  </section>
 </main>
 <footer class="foot" id="foot">
@@ -323,14 +417,37 @@ body.viewing #folder{min-width:82px}
 <main id="viewer" hidden>
  <section id="stage" aria-label="Просмотр">
   <img id="photo" hidden alt="" draggable="false">
-  <div id="message" role="status" hidden><strong id="msgTitle"></strong><p id="msgHelp"></p></div>
-  <button id="prev" class="nav" title="Предыдущая фотография (←)" aria-label="Предыдущая фотография"><svg class="i"><use href="#i-left"/></svg></button>
-  <button id="next" class="nav" title="Следующая фотография (→)" aria-label="Следующая фотография"><svg class="i"><use href="#i-right"/></svg></button>
+  <div id="videoSurface" hidden aria-label="Видеоплеер"><video id="localVideo" controls playsinline hidden></video></div>
+  <div id="audioSurface" hidden aria-label="Аудиоплеер">
+  <aside id="audioListPanel"><div class="audioListHead"><span id="audioCount">Аудио</span></div><input id="audioSearch" type="search" placeholder="Поиск в аудио" aria-label="Поиск в аудио"><div id="audioList" aria-label="Плейлист"></div></aside>
+  <section id="audioMain">
+   <div class="audioTop"><button id="audioListToggle" aria-pressed="true" aria-label="Плейлист"><svg class="i"><use id="audioListArrow" href="#i-left"/></svg>Плейлист</button><button id="audioCompact" aria-pressed="false">Компактный режим</button></div>
+   <div class="audioInfo"><div id="audioArt"><img id="audioArtImage" alt="" hidden><svg id="audioArtIcon" class="i"><use href="#i-music"/></svg></div><div class="audioDetails"><h2 id="audioTitle"></h2><p id="audioFormat"></p><p id="audioStatus" role="status"></p></div></div>
+   <div class="audioSeek"><span id="audioElapsed">0:00</span><input id="audioSeek" type="range" min="0" max="1" value="0" aria-label="Перемотка"><span id="audioDuration">0:00</span></div>
+   <div class="audioTransport"><div class="audioButtons">
+    <button id="audioShuffle" aria-label="Вразнобой" title="Вразнобой" aria-pressed="false"><svg class="i"><use href="#i-shuffle"/></svg></button>
+    <button id="audioPrev" aria-label="Предыдущий файл" title="Предыдущий файл"><svg class="i"><use href="#i-left"/></svg></button>
+    <button id="audioPause" aria-label="Пуск / пауза"><svg class="i"><use id="audioPauseIcon" href="#i-play"/></svg></button>
+    <button id="audioNext" aria-label="Следующий файл" title="Следующий файл"><svg class="i"><use href="#i-right"/></svg></button>
+    <button id="audioRepeat" aria-label="Повтор трека" title="Повтор трека" aria-pressed="false"><svg class="i"><use href="#i-rotate"/></svg></button>
+   </div><label class="audioVolumeBox"><span aria-hidden="true">◖))</span><input id="audioVolume" type="range" min="0" max="100" value="75" aria-label="Громкость"></label></div>
+  </section>
+ </div>
+ <div id="message" role="status" hidden><strong id="msgTitle"></strong><p id="msgHelp"></p></div>
+  <button id="prev" class="nav" title="Предыдущий файл (←)" aria-label="Предыдущий файл"><svg class="i"><use href="#i-left"/></svg></button>
+  <button id="next" class="nav" title="Следующий файл (→)" aria-label="Следующий файл"><svg class="i"><use href="#i-right"/></svg></button>
  </section>
  <div class="bar" id="bottomBar">
   <div class="caption">
    <div id="titleBox" class="row" aria-live="polite" aria-atomic="true"><span id="counter"></span><span id="fileName" class="cut" dir="auto"></span><span id="meta"></span></div>
+   <div id="mediaFilters" role="group" aria-label="Тип файлов">
+    <button id="filterAll" aria-pressed="true" title="Показать все файлы">Все</button>
+    <button id="filterPhoto" aria-pressed="false" title="Показать только фотографии">Фото</button>
+    <button id="filterVideo" aria-pressed="false" title="Показать только видео">Видео</button>
+    <button id="filterAudio" aria-pressed="false" title="Показать только аудио">Аудио</button>
+   </div>
    <div id="zoomTools" class="row">
+    <button id="videoPlay" hidden title="Воспроизвести или приостановить (пробел)" aria-label="Воспроизвести или приостановить"><svg class="i"><use href="#i-play"/></svg>Пуск / пауза</button>
     <button class="icon" id="zoomOut" aria-label="Уменьшить" title="Уменьшить (−)"><svg class="i"><use href="#i-minus"/></svg></button>
     <button id="scale" title="Вписать в окно (0)" aria-label="Вписать в окно">Вписать</button>
     <button class="icon" id="zoomIn" aria-label="Увеличить" title="Увеличить (+)"><svg class="i"><use href="#i-plus"/></svg></button>
@@ -338,9 +455,9 @@ body.viewing #folder{min-width:82px}
     <span class="divider"></span>
     <button class="icon" id="stripToggle" aria-label="Миниатюры" aria-pressed="true" title="Показать или скрыть миниатюры (T)"><svg class="i"><use href="#i-strip"/></svg></button>
    </div>
-   <div id="fileActions" class="row" role="group" aria-label="Действия со снимком">
+   <div id="fileActions" class="row" role="group" aria-label="Действия с файлом">
     <button id="download" disabled title="Скопировать оригинал в выбранную папку"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Скачать</button>
-    <button id="trash" disabled aria-keyshortcuts="Delete Backspace" title="Переместить оригинал в Корзину (Delete)"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Удалить</button>
+    <button id="trash" disabled aria-keyshortcuts="Delete Backspace" title="Переместить оригинал в Корзину (Delete)" aria-label="Переместить в Корзину"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Удалить</button>
    </div>
   </div>
   <nav id="strip" aria-label="Миниатюры"></nav>
@@ -348,11 +465,12 @@ body.viewing #folder{min-width:82px}
 </main>
 <dialog id="help" aria-labelledby="helpTitle">
  <div class="row"><h2 id="helpTitle">Управление</h2><button id="helpClose" class="icon" aria-label="Закрыть подсказку"><svg class="i"><use href="#i-close"/></svg></button></div>
- <p>Откройте папку или перетащите её в окно. В просмотр попадут снимки из этой папки без вложенных папок.</p>
- <p>Выберите 5, 10 или 15 секунд и нажмите «Слайд-шоу». Показ идёт от текущего снимка по кругу. Кнопка «Пауза» останавливает его. Интервал можно менять во время показа.</p>
+ <p>Откройте папку или перетащите её в окно. В просмотр попадут фотографии и видео из этой папки без вложенных папок. Переключатель «Все / Фото / Видео» в нижней панели ограничивает просмотр, миниатюры и слайд-шоу выбранным типом файлов. Оригиналы не изменяются.</p>
+ <p>Выберите 5, 10 или 15 секунд и нажмите «Слайд-шоу». Показ идёт от текущего файла по кругу. Видео воспроизводятся до конца, после чего показ продолжается. Кнопка «Пауза» останавливает его. Интервал можно менять во время показа.</p>
  <div class="row hint"><span>Слайд-шоу / пауза</span><span><kbd>P</kbd> / <kbd>З</kbd></span></div>
+ <p>Видео MP4, MOV, M4V, MPEG и 3GP воспроизводятся системным плеером Mac, если поддерживается кодек. Нажмите пробел или «Пуск / пауза», чтобы приостановить видео; перематывайте его и меняйте громкость в плеере. Стрелки и колесо мыши вне плеера листают файлы.</p>
  <p>«Скачать» сохраняет копию оригинала в выбранной папке. Масштаб и поворот относятся только к просмотру.</p>
- <p>«Удалить» или <kbd>Delete</kbd> перемещает оригинал в Корзину Mac после подтверждения. Для отмены нажмите «Отмена».</p>
+ <p>«Удалить» или <kbd>Delete</kbd> (⌫) перемещает открытый файл в Корзину Mac. По умолчанию нужно подтвердить действие. Это можно изменить в настройках. Пока файл в Корзине, его можно вернуть через Finder.</p>
  <div class="row hint"><span>Листать</span><span>Колесо мыши <kbd>←</kbd><kbd>→</kbd></span></div>
  <div class="row hint"><span>Сменить порядок</span><span><kbd>S</kbd> / <kbd>Ы</kbd></span></div>
  <div class="row hint"><span>Другая папка</span><span><kbd>O</kbd></span></div>
@@ -365,22 +483,66 @@ body.viewing #folder{min-width:82px}
  <p>Дважды нажмите на фото, чтобы увеличить его. Увеличенное фото можно передвигать мышью.</p>
  <p>В Finder можно открыть снимок через «Открыть с помощью» → «Кадр». В просмотр попадут и соседние фотографии. Для выбора папки используйте ⌘O.</p>
 </dialog>
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+ <div class="row"><h2 id="settingsTitle">Настройки</h2><button id="settingsClose" class="icon" aria-label="Закрыть настройки"><svg class="i"><use href="#i-close"/></svg></button></div>
+ <label class="settingsField"><span>Язык интерфейса</span><select id="prefLanguage" aria-label="Язык интерфейса"><option value="ru">Русский</option><option value="en">English</option></select></label>
+ <label class="settingsField"><span>Оформление</span><select id="prefTheme" aria-label="Оформление"><option value="dark">Тёмная</option><option value="light">Светлая</option><option value="system">Как в системе</option></select></label>
+ <label class="settingsField"><span>Подтверждать удаление</span><input id="prefConfirm" type="checkbox" checked></label>
+ <label class="settingsField"><span>Запускать видео без звука</span><input id="prefMuted" type="checkbox" checked></label>
+ <p id="settingsHint">Настройки сохраняются автоматически.</p>
+ <button id="settingsDone">Готово</button>
+</dialog>
 <input type="file" id="picker" hidden multiple webkitdirectory directory>
 <div id="veil" hidden>Отпустите папку здесь</div>
 <div id="toast" role="status" hidden></div>
 <div id="busy" hidden></div>
 <script>
-'use strict';
+ 'use strict';
+const englishText={"Кадр · Фото и видео":"Kadr · Photos and Videos","Кадр":"Kadr","Открыть другую папку (O)":"Open another folder (O)","Открыть другую папку":"Open another folder","Порядок файлов":"File order","По порядку":"In Order","Изменить сортировку":"Change sorting","Вразнобой":"Shuffle","Перемешать без повторов (S)":"Shuffle without repeats (S)","Слайд-шоу":"Slideshow","Запустить слайд-шоу (P)":"Start slideshow (P)","Время показа каждого снимка":"Time per photo","Интервал слайд-шоу":"Slideshow interval","5 с":"5 s","10 с":"10 s","15 с":"15 s","Управление":"Controls","Управление (?)":"Controls (?)","На весь экран (F)":"Full Screen (F)","На весь экран":"Full Screen","Закрыть папку":"Close folder","Выберите папку с фото и видео":"Choose a folder with photos and videos","Выберите папку в Finder или перетащите её сюда.":"Choose a folder in Finder or drag it here.","Открыть папку":"Open Folder","Открыть последнюю папку":"Open last folder","Продолжить":"Resume","Забыть папку":"Forget folder","Файлы остаются на Mac":"Files stay on your Mac","Листать":"Browse","Просмотр":"Viewer","Видеоплеер":"Video player","Предыдущий файл (←)":"Previous file (←)","Предыдущий файл":"Previous file","Следующий файл (→)":"Next file (→)","Следующий файл":"Next file","Тип файлов":"File type","Показать все файлы":"Show all files","Все":"All","Показать только фотографии":"Show photos only","Фото":"Photos","Показать только видео":"Show videos only","Видео":"Videos","Воспроизвести или приостановить (пробел)":"Play or pause (Space)","Воспроизвести или приостановить":"Play or pause","Пуск / пауза":"Play / Pause","Уменьшить":"Zoom out","Уменьшить (−)":"Zoom out (−)","Вписать в окно (0)":"Fit to window (0)","Вписать в окно":"Fit to window","Вписать":"Fit","Увеличить":"Zoom in","Увеличить (+)":"Zoom in (+)","Повернуть":"Rotate","Повернуть вправо (R)":"Rotate right (R)","Миниатюры":"Thumbnails","Показать или скрыть миниатюры (T)":"Show or hide thumbnails (T)","Действия с файлом":"File actions","Скопировать оригинал в выбранную папку":"Copy original to selected folder","Скачать":"Copy","Переместить оригинал в Корзину (Delete)":"Move original to Trash (Delete)","Переместить в Корзину":"Move to Trash","Удалить":"Delete","Закрыть подсказку":"Close help","Откройте папку или перетащите её в окно. В просмотр попадут фотографии и видео из этой папки без вложенных папок. Переключатель «Все / Фото / Видео» в нижней панели ограничивает просмотр, миниатюры и слайд-шоу выбранным типом файлов. Оригиналы не изменяются.":"Open a folder or drag it into the window. Photos and videos from that folder (not subfolders) appear. Use All / Photos / Videos in the bottom bar to filter browsing, thumbnails and slideshows. Originals are unchanged.","Выберите 5, 10 или 15 секунд и нажмите «Слайд-шоу». Показ идёт от текущего файла по кругу. Видео воспроизводятся до конца, после чего показ продолжается. Кнопка «Пауза» останавливает его. Интервал можно менять во время показа.":"Select 5, 10 or 15 seconds and choose Slideshow. Playback loops from the current file. Videos play to the end before advancing. Pause stops the slideshow. You can change the interval while it runs.","Слайд-шоу / пауза":"Slideshow / Pause","Видео MP4, MOV, M4V, MPEG и 3GP воспроизводятся системным плеером Mac, если поддерживается кодек. Нажмите пробел или «Пуск / пауза», чтобы приостановить видео; перематывайте его и меняйте громкость в плеере. Стрелки и колесо мыши вне плеера листают файлы.":"MP4, MOV, M4V, MPEG and 3GP videos play in the Mac system player when the codec is supported. Use Space or Play / Pause to pause; seek or change volume in the player. Arrow keys and the mouse wheel outside the player browse files.","«Скачать» сохраняет копию оригинала в выбранной папке. Масштаб и поворот относятся только к просмотру.":"Copy saves a copy of the original in the selected folder. Zoom and rotation affect viewing only.","«Удалить» или":"Delete or","(⌫) перемещает открытый файл в Корзину Mac. По умолчанию нужно подтвердить действие. Это можно изменить в настройках. Пока файл в Корзине, его можно вернуть через Finder.":"(⌫) moves the open file to the Mac Trash. Confirmation is required by default; change this in Settings. You can restore a file from Trash in Finder.","Колесо мыши":"Mouse wheel","Сменить порядок":"Toggle shuffle","Другая папка":"Another folder","Масштаб":"Zoom","Повернуть снимок":"Rotate photo","В режиме «Вразнобой» фотографии не повторяются, пока не закончится круг. Стрелка влево возвращает к предыдущему снимку.":"Shuffle plays photos without repeats until the cycle ends. The left arrow returns to the previous photo.","Дважды нажмите на фото, чтобы увеличить его. Увеличенное фото можно передвигать мышью.":"Double-click a photo to zoom. Drag a zoomed photo to pan.","В Finder можно открыть снимок через «Открыть с помощью» → «Кадр». В просмотр попадут и соседние фотографии. Для выбора папки используйте ⌘O.":"In Finder, open a photo using Open With → Kadr. Other photos in the folder will appear too. Use ⌘O to choose a folder.","Отпустите папку здесь":"Drop the folder here","Настройки":"Settings","Закрыть настройки":"Close settings","Язык интерфейса":"Interface language","Оформление":"Appearance","Тёмная":"Dark","Светлая":"Light","Как в системе":"System","Подтверждать удаление":"Confirm deletion","Запускать видео без звука":"Start videos muted","Настройки сохраняются автоматически.":"Settings are saved automatically.","Не удалось сохранить настройки.":"Could not save settings.","Готово":"Done","Дата добавления · сначала новые":"Date added · newest first","Дата добавления · сначала старые":"Date added · oldest first","По имени файла":"File name","Пауза":"Pause","Приостановить слайд-шоу (P)":"Pause slideshow (P)","Для слайд-шоу нужны хотя бы два файла.":"A slideshow needs at least two files."," · нажмите для смены сортировки":" · click to change sorting","0 из 0":"0 of 0","Нет фотографий":"No photos","Нет видео":"No videos","Выберите другой фильтр, чтобы продолжить просмотр.":"Choose a different filter to continue browsing.","Вразнобой · без повторов":"Shuffle · without repeats"," из ":" of "," · Кадр":" · Kadr","Файл в Корзине. В подборке больше нет файлов.":"File moved to Trash. No files remain.","» в Корзине":"” moved to Trash","Для работы с оригиналом откройте его папку кнопкой «Открыть папку».":"To work with the original, open its folder using Open Folder.","Перемещаю «":"Moving “","» в Корзину…":"” to Trash…","Копия сохранена в выбранной папке":"Copy saved to the selected folder","Файл изменился или перемещён. Откройте папку заново.":"The file changed or was moved. Open the folder again.","Файл уже в Корзине.":"The file is already in Trash.","Не удалось переместить файл в Корзину. Проверьте права доступа и диск.":"Could not move file to Trash. Check permissions and the drive.","Не удалось сохранить копию. Проверьте доступ и свободное место в папке.":"Could not save the copy. Check permissions and free space.","В папке нет подходящих медиафайлов.":"No supported media in this folder.","Не удалось открыть папку. Проверьте доступ в Finder и выберите папку ещё раз.":"Could not open the folder. Check access in Finder and choose it again.","Откройте приложение «Кадр» в Finder.":"Open Kadr in Finder.","Выберите папку со снимками.":"Choose a folder with photos.","В этой папке нет фото, видео или аудио подходящего формата. Проверьте вложенные папки.":"No supported photos, videos or audio in this folder. Check subfolders.","Фото и видео":"Photos and Videos","Не удалось прочитать папку. Выберите её ещё раз с помощью кнопки «Открыть папку».":"Could not read the folder. Choose it again using Open Folder.","Выбранные файлы":"Selected files","Чтобы листать соседние файлы, перетащите папку целиком.":"To browse nearby files, drag the entire folder.","Выберите папку кнопкой «Открыть папку».":"Choose a folder using Open Folder.","Видео · ":"Video · ","Открываю видео…":"Opening video…","Открываю фото…":"Opening photo…","Не удалось открыть видео":"Could not open video","Этот формат или кодек не поддерживается macOS, либо файл недоступен. Можно листать дальше.":"macOS does not support this format or codec, or the file is unavailable. You can keep browsing.","Не удалось открыть снимок":"Could not open photo","Не удалось прочитать файл. Проверьте его в Finder или перейдите к следующему снимку.":"Could not read the file. Check it in Finder or go to the next photo.","Файл недоступен, повреждён или его формат не поддерживается. Можно листать дальше.":"The file is unavailable, damaged or unsupported. You can keep browsing.","Нажмите зелёную кнопку окна для полноэкранного просмотра.":"Click the green window button to enter full screen.","Выйти из полноэкранного режима":"Exit Full Screen","«":"“"};
+Object.assign(englishText,{"Аудио":"Audio","Аудиоплеер":"Audio player","Показать только аудио":"Show audio only","Плейлист":"Playlist","Поиск в аудио":"Search audio","Компактный режим":"Compact mode","Развернуть":"Expand","Перемотка":"Seek","Громкость":"Volume","Повтор трека":"Repeat track","Нет аудио":"No audio","Открываю аудио…":"Opening audio…","Не удалось воспроизвести аудио":"Could not play audio","Выберите папку с фото, видео и аудио":"Choose a folder with photos, videos and audio"});
+let prefs={language:'ru',theme:'dark',confirm:true,muted:true};
+const T=value=>prefs.language==='en'?(englishText[value]??value):value;
+const staticText=[],staticAttrs=[];
+function captureStaticText(){
+  if(!document.createTreeWalker||!document.querySelectorAll)return;
+  const walker=document.createTreeWalker(document.body,4);
+  while(walker.nextNode()){
+    const n=walker.currentNode,v=n.nodeValue.trim();
+    if(n.parentElement.closest('script,style,svg'))continue;
+    if(v in englishText)staticText.push([n,v,n.nodeValue]);
+  }
+  for(const el of document.querySelectorAll('[title],[aria-label]')){
+    for(const key of ['title','aria-label']){
+      const v=el.getAttribute(key);
+      if(v in englishText)staticAttrs.push([el,key,v]);
+    }
+  }
+}
+captureStaticText();
+
 const $ = id => document.getElementById(id);
 const setVisible = (id, yes) => { $(id).hidden = !yes; };
 const bind = (id, fn) => $(id).addEventListener('click', fn);
 const byName = new Intl.Collator('ru', { numeric: true, sensitivity: 'base' });
 const isPhoto = name => !name.startsWith('.') && /\.(avif|bmp|gif|heic|heif|jfif|jpe?g|jpe|jxl|png|apng|tiff?|webp)$/i.test(name);
+const isVideo = name => !name.startsWith('.') && /\.(mp4|mov|m4v|mpg|mpeg|3gp)$/i.test(name);
+const isAudio = name => !name.startsWith('.') && /\.(mp3|wav|m4a|flac|aac|aiff?)$/i.test(name);
+const isMedia = name => isPhoto(name)||isVideo(name)||isAudio(name);
 const asFile = f => ({name:f.name, read:async()=>f});
 const fromFiles = files => Array.from(files)
   .filter(f=>!f.webkitRelativePath || f.webkitRelativePath.split('/').length === 2)
   .map(asFile);
-const prepare = entries => entries.filter(item=>isPhoto(item.name)).sort((a,b)=>byName.compare(a.name,b.name)||a.name.localeCompare(b.name,'ru'));
+let sortMode=0;
+const sortLabels=['Дата добавления · сначала новые','Дата добавления · сначала старые','По имени файла'];
+function compareMedia(a,b){
+  if(sortMode!==2 && a.added!==b.added){
+    if(!a.added)return 1;
+    if(!b.added)return -1;
+    return (a.added<b.added ? 1 : -1)*(sortMode===0 ? 1 : -1);
+  }
+  return byName.compare(a.name,b.name)||a.name.localeCompare(b.name,'ru')||a.index-b.index;
+}
+const prepare = entries => entries.filter(item=>isMedia(item.name)).sort(compareMedia);
 function permutation(sorted, first) {
   const rest=sorted.filter(item=>item!==first);
   for(let i=rest.length-1;i>0;i--) {
@@ -393,10 +555,16 @@ function permutation(sorted, first) {
   }
   return [first,...rest];
 }
-let originals=[],order=[],pos=0,mixed=false,folderHandle=null;
+let originals=[],order=[],pos=0,mixed=false,folderHandle=null,mediaFilter='all';
+const filters={all:'filterAll',photo:'filterPhoto',video:'filterVideo',audio:'filterAudio'};
+function filteredItems(){
+  if(mediaFilter==='all')return originals.filter(item=>!isAudio(item.name));
+  return originals.filter(item=>mediaFilter==='photo'?isPhoto(item.name):mediaFilter==='video'?isVideo(item.name):isAudio(item.name));
+}
 let loadId=0,scanId=0,photoURL='',toastTimer,loadTimer,saveTimer;
 let zoom=1,angle=0,dx=0,dy=0,base=1,limitX=0,limitY=0,pointer=null;
-const stage=$('stage'),photo=$('photo'),strip=$('strip'),picker=$('picker');
+const stage=$('stage'),photo=$('photo'),strip=$('strip'),picker=$('picker'),videoSurface=$('videoSurface'),localVideo=$('localVideo');
+let videoItem=null, videoPoll=null, videoEnded=false, videoOpened=false;
 function tell(text,delay=3000){
   clearTimeout(toastTimer);
   $('toast').textContent=text;
@@ -413,7 +581,7 @@ const panels=[$('topBar'),$('bottomBar')];
 let panelTimer, keyboardFocus=false;
 function onPanel(node){return panels.some(panel=>panel.contains(node))}
 function fadePanels(){
-  if(!order.length || panels.some(panel=>panel.matches(':hover')) ||
+  if($('settingsDialog').hasAttribute('open') || videoItem || mediaFilter==='audio' || !order.length || panels.some(panel=>panel.matches(':hover')) ||
      (keyboardFocus && onPanel(document.activeElement)))return;
   if(fileBusy || pendingRequest || $('help').hasAttribute('open') || pointer){
     panelTimer=setTimeout(fadePanels,500);
@@ -440,7 +608,7 @@ document.addEventListener('pointerdown',()=>{
   keyboardFocus=false;
   if(order.length)revealPanels();
 },true);
-$('help').addEventListener('close',revealPanels);
+$('help').addEventListener('close',()=>{revealPanels();layoutVideo()});
 function viewMode(active){
   document.body.classList.toggle('viewing',active);
   revealPanels();
@@ -458,7 +626,9 @@ function cancelSlide(){
 function scheduleSlide(){
   cancelSlide();
   if(!playing || document.hidden || order.length<2)return;
-  if(!failedFrame && (!loadedItem || loadedItem!==order[pos] || photo.hidden))return;
+  if(!failedFrame && (!loadedItem || loadedItem!==order[pos] || !mediaVisible()))return;
+  if(!failedFrame && videoItem && !videoEnded)return;
+  if(!failedFrame && videoItem && videoEnded){if(!fileBusy&&!pendingRequest)step(1);return;}
   const ticket=loadId;
   slideTimer=setTimeout(()=>{
     slideTimer=null;
@@ -471,14 +641,14 @@ function scheduleSlide(){
 function setPlaying(active){
   playing=active && order.length>1;
   $('playShow').setAttribute('aria-pressed',String(playing));
-  $('showLabel').textContent=playing?'Пауза':'Слайд-шоу';
+  $('showLabel').textContent=playing?T('Пауза'):T('Слайд-шоу');
   $('showIcon').setAttribute('href',playing?'#i-pause':'#i-play');
-  $('playShow').title=playing?'Приостановить слайд-шоу (P)':'Запустить слайд-шоу (P)';
+  $('playShow').title=playing?T('Приостановить слайд-шоу (P)'):T('Запустить слайд-шоу (P)');
   scheduleSlide();
 }
 function toggleShow(){
-  if(!order.length || fileBusy || pendingRequest || $('help').hasAttribute('open'))return;
-  if(order.length<2){tell('Для слайд-шоу нужны хотя бы две фотографии.',2400);return}
+  if(mediaFilter==='audio'||!order.length || fileBusy || pendingRequest || $('help').hasAttribute('open'))return;
+  if(order.length<2){tell(T('Для слайд-шоу нужны хотя бы два файла.'),2400);return}
   setPlaying(!playing);
   revealPanels();
 }
@@ -491,28 +661,79 @@ $('delay').addEventListener('change',()=>{
   revealPanels();
 });
 function modeUI(){
+  const hasDates=originals.some(item=>item.added);
+  $('ordered').title=hasDates ? T(sortLabels[sortMode])+T(' · нажмите для смены сортировки') : T(sortLabels[2]);
+  $('ordered').setAttribute('aria-label',$('ordered').title);
   $('ordered').setAttribute('aria-pressed',String(!mixed));
   $('shuffled').setAttribute('aria-pressed',String(mixed));
+  $('audioShuffle').setAttribute('aria-pressed',String(mixed));
+}
+function filterUI(){
+  const active=mediaFilter==='audio';
+  document.body.classList.toggle('audio',active);
+  if(!active&&audioCompact)setAudioCompact(false);
+  setVisible('audioSurface',active);
+  if(active)revealPanels();
+  for(const [value,id] of Object.entries(filters))$(id).setAttribute('aria-pressed',String(value===mediaFilter));
+}
+function updateNavigation(){
+  for(const id of ['next','prev'])setVisible(id,order.length>1);
+}
+function showEmptyFilter(){
+  if(mediaFilter==='audio'){$('audioTitle').textContent='';$('audioFormat').textContent='';$('audioStatus').textContent='';$('audioSeek').disabled=$('audioPause').disabled=true;}
+  clearTimeout(saveTimer);
+  clearPhoto();
+  resetStrip();
+  if(mediaFilter==='audio')drawAudioList();
+  pos=0;
+  $('counter').textContent=T('0 из 0');
+  $('fileName').textContent=$('fileName').title='';
+  $('meta').textContent='';
+  $('scale').textContent='—';
+  for(const id of ['zoomIn','zoomOut','rotate','scale'])$(id).disabled=true;
+  document.title=T('Кадр · Фото и видео');
+  showState(mediaFilter==='photo'?T('Нет фотографий'):mediaFilter==='audio'?T('Нет аудио'):T('Нет видео'),T('Выберите другой фильтр, чтобы продолжить просмотр.'));
+  revealPanels();
+}
+function chooseFilter(value){
+  if(fileBusy||pendingRequest||$('settingsDialog').hasAttribute('open')||!originals.length||!(value in filters)||value===mediaFilter)return;
+  setPlaying(false);
+  const current=order[pos];
+  mediaFilter=value;
+  const visible=filteredItems();
+  const first=visible.includes(current)?current:visible[0];
+  order=mixed&&first?permutation(visible,first):visible;
+  pos=first?order.indexOf(first):0;
+  filterUI();updateNavigation();revealPanels();
+  if(!order.length){showEmptyFilter();return}
+  if(first===current){caption();drawStrip();refreshActions();savePosition();layoutVideo();}
+  else display();
 }
 function chooseMode(value) {
-  if(fileBusy||pendingRequest)return;
-  if(!order.length || (value===mixed && !value))return;
+  if(fileBusy||pendingRequest||$('settingsDialog').hasAttribute('open'))return;
+  if(!order.length)return;
+  const changeSort=!mixed&&!value;
   const current=order[pos];
+  if(changeSort && originals.some(item=>item.added)){
+    sortMode=(sortMode+1)%3;
+    originals.sort(compareMedia);
+  }
   mixed=value;
-  order=mixed ? permutation(originals,current):originals;
-  pos=mixed ? 0:originals.indexOf(current);
+  const visible=filteredItems();
+  order=mixed ? permutation(visible,current):visible;
+  pos=mixed ? 0:order.indexOf(current);
   modeUI();
   scheduleSlide();
   caption();
   drawStrip();
-  tell(mixed ? 'Вразнобой · без повторов' : 'По порядку · по имени файла',1450);
+  tell(mixed ? T('Вразнобой · без повторов') : T(sortLabels[originals.some(item=>item.added)?sortMode:2]),1450);
 }
 function step(n){
   if(order.length<2)return;
   go((pos+n+order.length)%order.length);
 }
 function go(index) {
-  if(fileBusy||pendingRequest)return;
+  if(fileBusy||pendingRequest||$('settingsDialog').hasAttribute('open'))return;
   if(!order.length || index===pos || index<0 || index>=order.length)return;
   pos=index;
   display();
@@ -521,16 +742,17 @@ function caption(){
   const item=order[pos];
   $('fileName').textContent=item.name;
   $('fileName').title=item.name;
-  $('counter').textContent=(pos+1)+' из '+order.length;
-  document.title=item.name+' · Кадр';
+  $('counter').textContent=(pos+1)+T(' из ')+order.length;
+  document.title=item.name+T(' · Кадр');
 }
 
 // The resource is bundled with Кадр. The bridge only accepts file indexes in the selected folder.
 const bridge = window.webkit?.messageHandlers?.kadr;
 let fileBusy=false, loadedItem=null, queuedOpen=false, guardUntil=0;
+let moving=null;
 function refreshActions(){
   const item=order[pos];
-  const locked=!item || fileBusy || pendingRequest || loadedItem!==item || photo.hidden;
+  const locked=!item || fileBusy || pendingRequest || loadedItem!==item || !mediaVisible();
   for(const id of ['download','trash'])$(id).disabled=locked;
 }
 function takePending(){
@@ -539,56 +761,98 @@ function takePending(){
     requestFolder('pending');
   }
 }
-function afterTrash(item){
-  // The native album keeps its original indexes even when the display order changes.
-  originals=originals.filter(i=>i!==item);
-  order=mixed ? order.filter(i=>i!==item) : originals;
-  resetStrip();
-  if(!order.length){
-    closeAlbum(true);
-    if(item.fromFolder)nativeRecents('');
-    tell('Снимок в Корзине. В подборке больше нет фотографий.',3800);
-    return;
-  }
+function showNeighbor(){
+  // Preserve the album and the original position until macOS responds.
+  moving={order,pos};
+  clearTimeout(saveTimer);
+  if(order.length===1)return;
+  order=order.slice();
+  order.splice(pos,1);
   pos=Math.min(pos,order.length-1);
   for(const id of ['next','prev'])setVisible(id,order.length>1);
   display();
-  savePosition();
-  tell('Снимок перемещён в Корзину',2300);
+}
+function restoreMove(){
+  if(!moving)return;
+  const saved=moving;
+  moving=null;
+  if(order===saved.order){if(isVideo(order[pos].name)||isAudio(order[pos].name))display();else savePosition();return}
+  order=saved.order;pos=saved.pos;
+  for(const id of ['next','prev'])setVisible(id,order.length>1);
+  // Reject late image callbacks from the temporary view via display's loadId.
+  display();
+}
+function afterTrash(item){
+  // The already displayed neighbor keeps its native index and is not read twice.
+  moving=null;
+  originals=originals.filter(i=>i!==item);
+  order=mixed?order.filter(i=>i!==item):filteredItems();
+  miniatures.delete(item);
+  drawing.delete(item);
+  pending=pending.filter(i=>i!==item);
+  if(!originals.length){
+    order=[];
+    closeAlbum(true);
+    if(item.fromFolder)nativeRecents('');
+    tell(T('Файл в Корзине. В подборке больше нет файлов.'),3800);
+    return;
+  }
+  if(!order.length){updateNavigation();showEmptyFilter();}
+  else {pos=Math.min(pos,order.length-1);updateNavigation();savePosition();}
+  tell(T('«')+item.name+T('» в Корзине'),2300);
 }
 async function fileAction(action){
   const item=order[pos], removing=action==='trash';
-  if(!item||fileBusy||pendingRequest||loadedItem!==item||photo.hidden||$('help').hasAttribute('open'))return;
-  if(removing && performance.now()<guardUntil)return;
+  if(!item||fileBusy||pendingRequest||loadedItem!==item||!mediaVisible()||$('help').hasAttribute('open')||$('settingsDialog').hasAttribute('open'))return;
+  if(removing && (document.hidden || performance.now()<guardUntil))return;
   if(!item.desktop){
-    tell('Для работы с оригиналом откройте его папку кнопкой «Открыть папку».',4500);
+    tell(T('Для работы с оригиналом откройте его папку кнопкой «Открыть папку».'),4500);
     return;
   }
   setPlaying(false);
   fileBusy=true;
+  if(!removing)$('download').setAttribute('aria-busy','true');
   refreshActions();
   setVisible('toast',false);
   setVisible('busy',true);
+  let progress;
   try{
-    const result=await nativeCall(action,item.album,item.index);
-    if(!result || order[pos]!==item)return;
+    if(removing&&prefs.confirm){
+      const accepted=await nativeCall('confirmTrash',item.album,item.index);
+      if(!accepted)return;
+    }
+    // Queue the action first. The following image read must not select its target.
+    const operation=nativeCall(action,item.album,item.index);
+    if(removing){
+      showNeighbor();
+      progress=setTimeout(()=>tell(T('Перемещаю «')+item.name+T('» в Корзину…'),30000),400);
+    }
+    const result=await operation;
+    if(!result){
+      if(removing){restoreMove();setVisible('toast',false)}
+      return;
+    }
     if(removing && result==='trashed')afterTrash(item);
-    else if(!removing && result==='copied')tell('Копия сохранена в выбранной папке',2600);
+    else if(!removing && result==='copied')tell(T('Копия сохранена в выбранной папке'),2600);
     else throw new Error('OPERATION');
   }catch(e){
-    if(String(e).includes('CHANGED'))tell('Файл изменился или перемещён. Откройте папку заново.',5200);
-    else if(removing)tell('Не удалось переместить снимок в Корзину. Проверьте права доступа и диск.',5300);
-    else tell('Не удалось сохранить копию. Проверьте доступ и свободное место в папке.',5300);
+    if(removing)restoreMove();
+    if(String(e).includes('CHANGED'))tell(T('Файл изменился или перемещён. Откройте папку заново.'),5200);
+    else if(removing && String(e).includes('ALREADY_TRASHED'))tell(T('Файл уже в Корзине.'),3200);
+    else if(removing)tell(T('Не удалось переместить файл в Корзину. Проверьте права доступа и диск.'),5300);
+    else tell(T('Не удалось сохранить копию. Проверьте доступ и свободное место в папке.'),5300);
   }finally{
+    clearTimeout(progress);
     if(removing)guardUntil=performance.now()+650;
     fileBusy=false;
+    if(!removing)$('download').removeAttribute('aria-busy');
     setVisible('busy',false);
     refreshActions();
     takePending();
   }
 }
 bind('download',()=>fileAction('download'));
-bind('trash',()=>fileAction('trash'));
+bind('trash',e=>{if(!(e.detail>1))return fileAction('trash')});
 window.kadrDrag=on=>setVisible('veil',on&&!fileBusy&&!pendingRequest);
 let nativeFull = false, rememberedFolder = '', pendingRequest=false;
 function nativeCall(...args) {
@@ -602,7 +866,9 @@ function nativeRecents(name) {
 }
 function savePosition(){
   clearTimeout(saveTimer);
-
+  if(moving)return;
+  const item=order[pos];
+  if(item?.desktop)nativeCall('save',item.album,item.index).catch(()=>{});
 }
 function appleFormat(name){
   const suffix=name.split('.').pop().toLowerCase();
@@ -626,6 +892,7 @@ function macItem(name,album,index){
 }
 async function requestFolder(command){
   if(pendingRequest || fileBusy){if(command==='pending')queuedOpen=true;return}
+  if($('settingsDialog').hasAttribute('open')){if(settingsBusy)return;settingsDialog();}
   if($('help').hasAttribute('open'))help();
   setPlaying(false);
   pendingRequest=true;refreshActions();
@@ -634,48 +901,111 @@ async function requestFolder(command){
   try{
     const pack=await nativeCall(command);
     if(mine!==scanId||!pack)return;
-    const [label,filenames,startAt,album,fromFolder=true]=pack;
-    const entries=filenames.map((name,index)=>macItem(name,album,index));
-    nativeRecents('');
+    const [label,filenames,startAt,album,fromFolder=true,dates=[]]=pack;
+    const entries=filenames.map((name,index)=>Object.assign(macItem(name,album,index),{added:dates[index]||''}));
+    nativeRecents(fromFolder?label:'');
     for(const entry of entries)entry.fromFolder=fromFolder;
     finishScan(entries,label,null,startAt);
   }catch(e){
     if(mine!==scanId)return;
-    if(String(e).includes('EMPTY'))tell('В папке нет фотографий. Выберите папку, где лежат сами снимки.',4800);
-    else tell('Не удалось открыть папку. Проверьте доступ в Finder и выберите папку ещё раз.',4800);
+    if(String(e).includes('EMPTY'))tell(T('В папке нет подходящих медиафайлов.'),4800);
+    else tell(T('Не удалось открыть папку. Проверьте доступ в Finder и выберите папку ещё раз.'),4800);
   }finally{pendingRequest=false;if(mine===scanId)setVisible('busy',false);refreshActions();takePending()}
 }
 function pick(){return requestFolder('folder')}
 window.kadrOpenPending=()=>requestFolder('pending');
 window.kadrPick=pick;
 window.kadrShuffle=()=>chooseMode(!mixed);
-window.kadrNext=step;
+window.kadrNext=n=>{if(!$('help').hasAttribute('open'))step(n)};
 window.kadrStrip=toggleStrip;
 window.kadrHelp=help;
 window.kadrScreen=enabled=>{nativeFull=enabled;updateFull()};
+function applyPrefs(pack){
+  if(!Array.isArray(pack)||pack.length!==4)return;
+  const oldLanguage=prefs.language;
+  const rawText=value=>oldLanguage==='en'?(Object.keys(englishText).find(k=>englishText[k]===value)??value):value;
+  const msgTitle=rawText($('msgTitle').textContent),msgHelp=rawText($('msgHelp').textContent);
+  prefs={language:pack[0]==='en'?'en':'ru',theme:['dark','light','system'].includes(pack[1])?pack[1]:'dark',confirm:pack[2]!=='no',muted:pack[3]!=='no'};
+  if(document.documentElement)document.documentElement.lang=prefs.language;
+  for(const [n,v,raw] of staticText)n.nodeValue=raw.replace(v,T(v));
+  for(const [el,key,v] of staticAttrs)el.setAttribute(key,T(v));
+  applyTheme();
+  $('prefLanguage').value=prefs.language;$('prefTheme').value=prefs.theme;
+  $('prefConfirm').checked=prefs.confirm;$('prefMuted').checked=prefs.muted;
+  $('settingsHint').textContent=T('Настройки сохраняются автоматически.');
+  $('showLabel').textContent=T(playing?'Пауза':'Слайд-шоу');
+  $('playShow').title=T(playing?'Приостановить слайд-шоу (P)':'Запустить слайд-шоу (P)');
+  modeUI();updateFull();
+  if(order.length){caption();if(videoItem)$('meta').textContent=T('Видео · ')+videoItem.name.split('.').pop().toUpperCase()}
+  else if(originals.length){$('counter').textContent=T('0 из 0');document.title=T('Кадр · Фото и видео');}
+  else document.title=T('Кадр · Фото и видео');
+  if(!$('message').hidden&&msgTitle)showState(T(msgTitle),T(msgHelp));
+  layoutVideo();
+  if(mediaFilter==='audio')drawAudioList();
+  $('audioCompact').textContent=T(audioCompact?'Развернуть':'Компактный режим');
+  $('audioSearch').placeholder=T('Поиск в аудио');
+}
+const systemAppearance=window.matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(){
+  document.body.classList.toggle('light',prefs.theme==='light'||(prefs.theme==='system'&&!systemAppearance.matches));
+}
+systemAppearance.addEventListener?.('change',()=>{if(prefs.theme==='system')applyTheme();});
+let settingsBusy=false;
+async function savePrefs(){
+  if(settingsBusy)return;
+  const controls=['prefLanguage','prefTheme','prefConfirm','prefMuted'];
+  const pack=[$('prefLanguage').value,$('prefTheme').value,$('prefConfirm').checked?'yes':'no',$('prefMuted').checked?'yes':'no'];
+  settingsBusy=true;for(const id of controls)$(id).disabled=true;
+  try {
+    const saved=await nativeCall('settingsSet',...pack);
+    if(!Array.isArray(saved))throw Error('SETTINGS');
+    applyPrefs(saved);
+  }catch{
+    applyPrefs([prefs.language,prefs.theme,prefs.confirm?'yes':'no',prefs.muted?'yes':'no']);
+    $('settingsHint').textContent=T('Не удалось сохранить настройки.');
+  }finally{settingsBusy=false;for(const id of controls)$(id).disabled=false;}
+}
+function settingsDialog(){
+  if(fileBusy||pendingRequest||settingsBusy)return;
+  const dlg=$('settingsDialog');
+  if(dlg.hasAttribute('open')){if(typeof dlg.close==='function')dlg.close();else dlg.removeAttribute('open');revealPanels();layoutVideo();return;}
+  if($('help').hasAttribute('open'))return;
+  setPlaying(false);revealPanels();
+  if(videoItem){if(videoItem.desktop)videoCommand('videoHide').catch(()=>{});else localVideo.pause();}
+  if(typeof dlg.showModal==='function')dlg.showModal();
+  else {dlg.setAttribute('open','');dlg.style.cssText='position:fixed;z-index:7;inset:0;margin:auto;height:max-content;';}
+}
+window.kadrSettings=settingsDialog;
+for(const id of ['prefLanguage','prefTheme','prefConfirm','prefMuted'])$(id).addEventListener('change',savePrefs);
+for(const id of ['settingsBtn','settingsClose','settingsDone'])bind(id,settingsDialog);
+$('settingsDialog').addEventListener('close',()=>{revealPanels();layoutVideo();});
+$('settingsDialog').addEventListener('cancel',e=>{if(settingsBusy)e.preventDefault();});
 async function initDesktop(){
-  if(!bridge){tell('Откройте приложение «Кадр» в Finder.',4500);return}
+  if(!bridge){tell(T('Откройте приложение «Кадр» в Finder.'),4500);return}
   try{
+    try{applyPrefs(await nativeCall('settingsGet'));}catch{}
     await nativeCall('ready');
-    nativeRecents('');
+    if(!order.length)nativeRecents('');
     await window.kadrOpenPending();
-  }catch{tell('Выберите папку со снимками.')}
+  }catch{tell(T('Выберите папку со снимками.'))}
 }
 
 function finishScan(entries,label,handle,startAt) {
   const sorted=prepare(entries);
   if(!sorted.length){
-    tell('В этой папке нет снимков подходящего формата. Проверьте вложенные папки.',5200);
+    tell(T('В этой папке нет фото, видео или аудио подходящего формата. Проверьте вложенные папки.'),5200);
     return;
   }
   clearTimeout(saveTimer);
   resetStrip();
+  $('audioSearch').value='';
   folderHandle=handle||null;
   originals=sorted;
-  order=originals;
+  mediaFilter=sorted.some(i=>i.name===startAt&&isAudio(i.name))||sorted.every(i=>isAudio(i.name))?'audio':'all';filterUI();
+  order=filteredItems();
   mixed=false;
   pos=Math.max(0,order.findIndex(item=>item.name===startAt));
-  $('folderName').textContent=label||'Фотографии';
+  $('folderName').textContent=label||T('Фото и видео');
   $('folderName').title=label;
   for(const id of ['next','prev'])setVisible(id,order.length>1);
   viewMode(true);
@@ -691,7 +1021,7 @@ async function scan(read,label,handle=null,startAt=''){
     const entries=await read();
     if(id===scanId&&!fileBusy&&!pendingRequest)finishScan(entries,label,handle,startAt);
   }catch(error){
-    if(id===scanId && error.name!=='AbortError')tell('Не удалось прочитать папку. Выберите её ещё раз с помощью кнопки «Открыть папку».',5000);
+    if(id===scanId && error.name!=='AbortError')tell(T('Не удалось прочитать папку. Выберите её ещё раз с помощью кнопки «Открыть папку».'),5000);
   }finally{if(id===scanId)setVisible('busy',false)}
 }
 function openHandle(handle,startAt=''){
@@ -699,7 +1029,7 @@ function openHandle(handle,startAt=''){
     if(handle.requestPermission && await handle.requestPermission({mode:'read'})!=='granted')throw new Error('Permission');
     const list=[];
     for await(const entry of handle.values()){
-      if(entry.kind==='file' && isPhoto(entry.name)) list.push({name:entry.name,read:()=>entry.getFile()});
+      if(entry.kind==='file' && isMedia(entry.name)) list.push({name:entry.name,read:()=>entry.getFile()});
     }
     return list;
   },handle.name,handle,startAt);
@@ -708,7 +1038,7 @@ function openHandle(handle,startAt=''){
 picker.addEventListener('change',()=>{
   const files=Array.from(picker.files);
   if(!files.length)return;
-  const label=files[0].webkitRelativePath?.split('/')[0]||'Фотографии';
+  const label=files[0].webkitRelativePath?.split('/')[0]||T('Фото и видео');
   scan(()=>fromFiles(files),label);
   picker.value='';
 });
@@ -717,7 +1047,7 @@ async function readEntry(dir){
   for(;;){
     const batch=await new Promise((ok,fail)=>reader.readEntries(ok,fail));
     if(!batch.length)return items;
-    for(const entry of batch)if(entry.isFile && isPhoto(entry.name)){
+    for(const entry of batch)if(entry.isFile && isMedia(entry.name)){
       items.push({name:entry.name,read:()=>new Promise((ok,fail)=>entry.file(ok,fail))});
     }
   }
@@ -741,12 +1071,235 @@ document.addEventListener('drop',async e=>{
   if(handle?.kind==='directory')return openHandle(handle);
   if(entry?.isDirectory)return scan(()=>readEntry(entry),entry.name);
   if(files.length){
-    await scan(()=>files.map(asFile),'Выбранные снимки');
-    if(files.length===1 && isPhoto(files[0].name))tell('Чтобы листать соседние фото, перетащите папку целиком.',4200);
-  }else tell('Выберите папку кнопкой «Открыть папку».');
+    await scan(()=>files.map(asFile),T('Выбранные файлы'));
+    if(files.length===1 && isMedia(files[0].name))tell(T('Чтобы листать соседние файлы, перетащите папку целиком.'),4200);
+  }else tell(T('Выберите папку кнопкой «Открыть папку».'));
 });
+// Audio playback uses the native local player; the browser fallback uses a local blob.
+let audioItem=null,audioTimer=null,audioCompact=false,playlistHidden=false,audioRepeat=false,audioVolume=75,audioLength=0,audioReady=false,audioPlaying=false,audioFinished=false,audioChanging=false;
+const audioFallback=document.createElement('audio');
+function clockText(ms){const n=Math.max(0,Math.floor(ms/1000));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+function setAudioCompact(active){
+  if(active&&nativeFull)return;
+  audioCompact=active;
+  document.body.classList.toggle('audioCompact',active);
+  $('audioCompact').setAttribute('aria-pressed',String(active));
+  $('audioCompact').textContent=T(active?'Развернуть':'Компактный режим');
+  if(bridge)nativeCall(active?'compactOn':'compactOff').catch(()=>{});
+}
+function togglePlaylist(){
+  playlistHidden=!playlistHidden;
+  setVisible('audioListPanel',!playlistHidden);
+  $('audioListToggle').setAttribute('aria-pressed',String(!playlistHidden));
+  $('audioListArrow').setAttribute('href',playlistHidden?'#i-right':'#i-left');
+}
+function drawAudioList(){
+  const list=$('audioList'),query=String($('audioSearch').value||'').trim().toLowerCase();
+  $('audioCount').textContent=T('Аудио')+' ('+order.length+')';
+  const frag=document.createDocumentFragment();
+  $('audioPrev').disabled=$('audioNext').disabled=order.length<2;
+  for(let i=0;i<order.length;i++){
+    const item=order[i];
+    if(query&&!item.name.toLowerCase().includes(query))continue;
+    const row=document.createElement('button'),name=document.createElement('span');
+    row.className='audioTrack';row.setAttribute('aria-current',String(i===pos));
+    row.title=item.name;name.className='cut';name.textContent='♪  '+item.name;
+    row.append(name);row.onclick=()=>go(i);frag.append(row);
+  }
+  list.replaceChildren(frag);
+}
+function audioState(state){
+  if(!Array.isArray(state))return;
+  const [length,current,active,ended]=state;
+  audioLength=Number(length)||0;audioPlaying=!!active;
+  $('audioDuration').textContent=clockText(audioLength);
+  $('audioElapsed').textContent=clockText(ended===1?audioLength:current);
+  $('audioSeek').max=String(Math.max(1,audioLength));
+  if(!audioChanging)$('audioSeek').value=String(ended===1?audioLength:current);
+  $('audioPauseIcon').setAttribute('href',active?'#i-pause':'#i-play');
+  if(ended===2){$('audioStatus').textContent=T('Не удалось воспроизвести аудио');return}
+  if(ended===1&&!audioFinished){
+    audioFinished=true;
+    if(fileBusy||pendingRequest)return;
+    if(audioRepeat){audioAction('audioSeek',0).then(()=>audioAction('audioToggle'));}
+    else if(order.length>1)step(1);
+  }else if(!ended)audioFinished=false;
+}
+function audioLocalState(){
+  return [Math.round((audioFallback.duration||0)*1000),Math.round((audioFallback.currentTime||0)*1000),!audioFallback.paused,audioFallback.ended?1:0];
+}
+async function audioAction(command,...args){
+  const item=audioItem,ticket=loadId;
+  if(!item||!audioReady||fileBusy||pendingRequest)return;
+  try{
+    if(item.desktop){
+      const state=await nativeCall(command,item.album,item.index,...args);
+      if(ticket===loadId)audioState(state);
+    }else{
+      if(command==='audioToggle'){if(audioFallback.paused){if(audioFallback.ended)audioFallback.currentTime=0;await audioFallback.play();}else audioFallback.pause();}
+      if(command==='audioSeek')audioFallback.currentTime=args[0]/1000;
+      if(command==='audioVolume')audioFallback.volume=args[0]/100;
+      if(ticket===loadId)audioState(audioLocalState());
+    }
+  }catch{if(ticket===loadId)$('audioStatus').textContent=T('Не удалось воспроизвести аудио');}
+}
+function clearAudio(){
+  clearTimeout(audioTimer);
+  if(!audioItem)return;
+  if(audioItem.desktop)nativeCall('audioClose',audioItem.album,audioItem.index).catch(()=>{});
+  else{audioFallback.pause();audioFallback.onloadedmetadata=audioFallback.onerror=null;audioFallback.removeAttribute('src');audioFallback.load();}
+  audioItem=null;audioReady=false;audioPlaying=false;audioFinished=false;audioChanging=false;
+}
+async function displayAudio(item,ticket){
+  audioItem=item;audioReady=false;audioFinished=false;audioLength=0;
+  $('audioArtImage').hidden=true;$('audioArtImage').removeAttribute('src');$('audioArtIcon').hidden=false;
+  $('audioTitle').textContent=item.name.replace(/\.[^.]+$/,'');$('audioTitle').title=$('audioTitle').textContent;
+  $('audioFormat').textContent=item.name.split('.').pop().toUpperCase();
+  $('audioStatus').textContent=T('Открываю аудио…');
+  $('audioSeek').disabled=$('audioPause').disabled=true;
+  $('audioSeek').value='0';$('audioElapsed').textContent=$('audioDuration').textContent='0:00';
+  $('audioPauseIcon').setAttribute('href','#i-play');
+  const fail=()=>{if(ticket===loadId){$('audioStatus').textContent=T('Не удалось воспроизвести аудио');audioReady=false;refreshActions();}};
+  const poll=async()=>{
+    if(ticket!==loadId)return;
+    if(!fileBusy&&!pendingRequest){
+      if(item.desktop)await audioAction('audioStatus');else audioState(audioLocalState());
+    }
+    if(ticket===loadId)audioTimer=setTimeout(poll,300);
+  };
+  const ready=async state=>{
+    if(ticket!==loadId)return;
+    audioReady=true;loadedItem=item;$('audioStatus').textContent='';
+    $('audioSeek').disabled=$('audioPause').disabled=false;
+    audioState(state);refreshActions();
+    // Opening a track via the audio filter starts playback once the folder request settles.
+    const start=async()=>{
+      if(ticket!==loadId)return;
+      if(fileBusy||pendingRequest){audioTimer=setTimeout(start,100);return;}
+      await audioAction('audioVolume',audioVolume);if(ticket!==loadId)return;if(!audioPlaying)await audioAction('audioToggle');
+      if(ticket===loadId)poll();
+    };
+    start();
+  };
+  try{
+    if(item.desktop){
+      await ready(await nativeCall('audioOpen',item.album,item.index));
+      if(ticket!==loadId)return;
+      nativeCall('audioArtwork',item.album,item.index).then(encoded=>{
+        if(ticket!==loadId||!encoded||typeof encoded!=='string')return;
+        const img=$('audioArtImage');
+        img.onload=()=>{if(ticket===loadId){img.hidden=false;$('audioArtIcon').hidden=true;}};
+        img.onerror=()=>{if(ticket===loadId){img.hidden=true;$('audioArtIcon').hidden=false;}};
+        img.src='data:image/jpeg;base64,'+encoded;
+      }).catch(()=>{});
+    }
+    else{
+      const file=await item.read();if(ticket!==loadId)return;
+      photoURL=URL.createObjectURL(file);
+      audioFallback.onloadedmetadata=()=>ready(audioLocalState());audioFallback.onerror=fail;
+      audioFallback.src=photoURL;
+    }
+  }catch{fail()}
+}
+bind('audioListToggle',togglePlaylist);
+bind('audioCompact',()=>setAudioCompact(!audioCompact));
+bind('audioPause',()=>audioAction('audioToggle'));
+bind('audioPrev',()=>step(-1));bind('audioNext',()=>step(1));
+bind('audioShuffle',()=>chooseMode(!mixed));
+bind('audioRepeat',()=>{audioRepeat=!audioRepeat;$('audioRepeat').setAttribute('aria-pressed',String(audioRepeat))});
+$('audioSearch').addEventListener('input',drawAudioList);
+$('audioSeek').addEventListener('input',()=>{audioChanging=true;$('audioElapsed').textContent=clockText(Number($('audioSeek').value))});
+$('audioSeek').addEventListener('change',()=>{audioChanging=false;audioAction('audioSeek',Math.min(audioLength,Math.round(Number($('audioSeek').value))))});
+$('audioVolume').addEventListener('input',()=>{audioVolume=Number($('audioVolume').value);audioAction('audioVolume',audioVolume)});
+function mediaVisible(){return audioItem ? !$('audioSurface').hidden : videoItem ? !videoSurface.hidden : !photo.hidden}
+function videoCommand(command,...args){
+  const item=videoItem;
+  if(!item?.desktop)return Promise.resolve();
+  return nativeCall(command,item.album,item.index,...args);
+}
+function layoutVideo(){
+  if(!videoItem || videoSurface.hidden || $('help').hasAttribute('open') || $('settingsDialog').hasAttribute('open'))return;
+  const w=Math.max(1,Math.floor(window.innerWidth||stage.clientWidth));
+  const h=Math.max(1,Math.floor(window.innerHeight||stage.clientHeight));
+  const top=Math.max(0,Math.ceil($('topBar').getBoundingClientRect?.().height||52));
+  const bottom=Math.max(0,Math.ceil($('bottomBar').getBoundingClientRect?.().height||113));
+  const side=Math.min(100,Math.floor(w*.16));
+  const width=Math.max(1,w-side*2),height=Math.max(1,h-top-bottom);
+  Object.assign(videoSurface.style,{left:side+'px',top:top+'px',width:width+'px',height:height+'px'});
+  if(videoOpened)videoCommand('videoLayout',side,bottom,width,height).catch(()=>{});
+}
+function toggleVideo(){
+  if(!videoItem)return;
+  if(videoItem.desktop)videoCommand('videoToggle').catch(()=>{});
+  else if(localVideo.paused)localVideo.play().catch(()=>{});
+  else localVideo.pause();
+}
+bind('videoPlay',toggleVideo);
+window.kadrVideoEnded=(album,index)=>{
+  if(!videoItem || (videoItem.desktop && (videoItem.album!==album || videoItem.index!==index)))return;
+  videoEnded=true;
+  if(!fileBusy&&!pendingRequest)scheduleSlide();
+};
+function clearVideo(){
+  clearTimeout(videoPoll);
+  if(!videoItem)return;
+  if(videoItem.desktop)videoCommand('videoClose').catch(()=>{});
+  else{
+    localVideo.pause();localVideo.onloadedmetadata=localVideo.onerror=localVideo.onended=null;
+    localVideo.removeAttribute('src');localVideo.load();
+  }
+  videoItem=null;videoEnded=false;videoOpened=false;
+  videoSurface.hidden=true;localVideo.hidden=true;
+  $('videoPlay').hidden=true;
+  document.body.classList.remove('video');
+}
+async function displayVideo(item,ticket,fail){
+  videoItem=item;videoEnded=false;
+  document.body.classList.add('video');
+  revealPanels();videoSurface.hidden=false;$('videoPlay').hidden=false;
+  $('meta').textContent=T('Видео · ')+item.name.split('.').pop().toUpperCase();
+  layoutVideo();
+  const ready=()=>{
+    if(ticket!==loadId)return;
+    clearTimeout(loadTimer);
+    setVisible('message',false);
+    loadedItem=item;refreshActions();scheduleSlide();
+  };
+  if(item.desktop){
+    try{
+      await nativeCall('videoOpen',item.album,item.index);
+      if(ticket!==loadId)return;
+      videoOpened=true;layoutVideo();
+      const since=performance.now();
+      const poll=async()=>{
+        if(ticket!==loadId)return;
+        try{
+          const state=await videoCommand('videoStatus');
+          if(ticket!==loadId)return;
+          if(state===1){ready();return}
+          if(state===2 || performance.now()-since>15000){fail();return}
+          videoPoll=setTimeout(poll,150);
+        }catch{if(ticket===loadId)fail()}
+      };
+      await poll();
+    }catch{if(ticket===loadId)fail()}
+  }else{
+    try{
+      const file=await item.read();
+      if(ticket!==loadId)return;
+      photoURL=URL.createObjectURL(file);
+      localVideo.muted=prefs.muted;
+      localVideo.hidden=false;
+      localVideo.onloadedmetadata=()=>{ready();localVideo.play().catch(()=>{})};
+      localVideo.onerror=fail;
+      localVideo.onended=()=>window.kadrVideoEnded();
+      localVideo.src=photoURL;
+    }catch{fail()}
+  }
+}
 function clearPhoto(){
   cancelSlide();failedFrame=false;
+  clearVideo();clearAudio();
   loadedItem=null;refreshActions();
   ++loadId;
   clearTimeout(loadTimer);
@@ -761,8 +1314,8 @@ function closeAlbum(internal=false){
   ++scanId;
   setVisible('busy',false);
   savePosition();clearPhoto();resetStrip();
-  folderHandle=null;order=[];originals=[];pos=0;
-  document.title='Кадр · Просмотр фотографий';
+  folderHandle=null;order=[];originals=[];pos=0;mediaFilter='all';filterUI();
+  document.title=T('Кадр · Фото и видео');
   viewMode(false);
 }
 function fit(){
@@ -805,20 +1358,26 @@ async function display(){
   $('scale').textContent='· · ·';
   for(const id of ['zoomIn','zoomOut','rotate','scale'])$(id).disabled=true;
   photo.alt=item.name;
-  loadTimer=setTimeout(()=>{if(ticket===loadId)showState('Открываю фото…')},360);
+  if(isAudio(item.name)){drawStrip();await displayAudio(item,ticket);return;}
+  const movie=isVideo(item.name);
+  loadTimer=setTimeout(()=>{if(ticket===loadId)showState(movie?T('Открываю видео…'):T('Открываю фото…'))},360);
   const fail=()=>{
     if(ticket!==loadId)return;
     clearTimeout(loadTimer);photo.hidden=true;
+    if(movie)clearVideo();
     failedFrame=true;scheduleSlide();
     $('scale').textContent='—';
-    showState('Не удалось открыть снимок',/\.(heif|heic|tiff?)$/i.test(item.name)?
-      'Не удалось прочитать файл. Проверьте его в Finder или перейдите к следующему снимку.':
-      'Файл недоступен, повреждён или его формат не поддерживается. Можно листать дальше.');
+    if(movie){showState(T('Не удалось открыть видео'),T('Этот формат или кодек не поддерживается macOS, либо файл недоступен. Можно листать дальше.'));return;}
+    showState(T('Не удалось открыть снимок'),/\.(heif|heic|tiff?)$/i.test(item.name)?
+      T('Не удалось прочитать файл. Проверьте его в Finder или перейдите к следующему снимку.'):
+      T('Файл недоступен, повреждён или его формат не поддерживается. Можно листать дальше.'));
   };
   clearTimeout(saveTimer);saveTimer=setTimeout(savePosition,550);
-  drawStrip();
+  if(movie){drawStrip();await displayVideo(item,ticket,fail);return;}
   try{
-    const file=await item.read();
+    const reading=item.read();
+    drawStrip();
+    const file=await reading;
     if(ticket!==loadId)return;
     photoURL=URL.createObjectURL(file);
     photo.onload=()=>{
@@ -865,11 +1424,11 @@ async function thumbnail(item){
   let url,src='';
   try{
     const file=await item.read(true);
-    if(albumId!==rev)return;
+    if(albumId!==rev || !drawing.has(item))return;
     const img=new Image();
     url=URL.createObjectURL(file);
     await new Promise((ok,fail)=>{img.onload=ok;img.onerror=fail;img.src=url});
-    if(albumId!==rev)return;
+    if(albumId!==rev || !drawing.has(item))return;
     const canvas=document.createElement('canvas');
     canvas.width=144;canvas.height=116;
     const factor=Math.max(144/img.naturalWidth,116/img.naturalHeight);
@@ -879,8 +1438,7 @@ async function thumbnail(item){
     src=canvas.toDataURL('image/jpeg',.84);
   }catch{}finally{
     if(url)URL.revokeObjectURL(url);
-    if(rev===albumId){
-      drawing.delete(item);
+    if(rev===albumId && drawing.delete(item)){
       miniatures.set(item,src);
       if(miniatures.size>100)miniatures.delete(miniatures.keys().next().value);
       for(const el of strip.children)if(el.item===item)applyMini(el,item);
@@ -896,7 +1454,9 @@ function pump(){
 }
 function drawStrip(){
   pending=[];
-  if(strip.hidden || !strip.offsetWidth || !order.length)return;
+  if(mediaFilter==='audio'){drawAudioList();return;}
+  if(!order.length){strip.replaceChildren();return;}
+  if(strip.hidden || !strip.offsetWidth)return;
   const size=window.matchMedia('(max-width:700px)').matches?66:84;
   let count=Math.max(1,Math.min(15,Math.floor((strip.clientWidth-12)/size)));
   if(count%2===0)count--;
@@ -913,9 +1473,12 @@ function drawStrip(){
       el.title=item.name;
       el.setAttribute('aria-label',item.name);
       el.onclick=()=>go(el.index);
-      if(miniatures.has(item))applyMini(el,item);
+      if(isVideo(item.name)){
+        el.classList.add('videoThumb');
+        el.textContent='▶ '+item.name.split('.').pop().toUpperCase();
+      }else if(miniatures.has(item))applyMini(el,item);
     }
-    if(!miniatures.has(item))pending.push(item);
+    if(!isVideo(item.name)&&!miniatures.has(item))pending.push(item);
     el.index=i;
     el.setAttribute('aria-current',String(i===pos));
     frag.append(el);
@@ -928,38 +1491,42 @@ function toggleStrip(){
   revealPanels();
   strip.hidden=!strip.hidden;
   $('stripToggle').setAttribute('aria-pressed',String(!strip.hidden));
-  fit();drawStrip();
+  fit();drawStrip();layoutVideo();
 }
+function resized(){fit();if(mediaFilter!=='audio')drawStrip();layoutVideo()}
 if(window.ResizeObserver){
-  new ResizeObserver(()=>{fit();drawStrip()}).observe(stage);
-}else window.addEventListener('resize',()=>{fit();drawStrip()});
+  const observer=new ResizeObserver(resized);
+  observer.observe(stage);observer.observe($('topBar'));observer.observe($('bottomBar'));
+}else window.addEventListener('resize',resized);
 function fullscreenNow(){return nativeFull}
-async function fullscreen(){try{await nativeCall('screen')}catch{tell('Нажмите зелёную кнопку окна для полноэкранного просмотра.')}}
+async function fullscreen(){try{await nativeCall('screen')}catch{tell(T('Нажмите зелёную кнопку окна для полноэкранного просмотра.'))}}
 function updateFull(){
   const active=!!fullscreenNow();
   $('fullIcon').setAttribute('href',active?'#i-exit':'#i-full');
-  const label=active?'Выйти из полноэкранного режима':'На весь экран';
+  const label=active?T('Выйти из полноэкранного режима'):T('На весь экран');
   $('full').title=label+' (F)';
   $('full').setAttribute('aria-label',label);
 }
 for(const type of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(type,updateFull);
 function help() {
   setPlaying(false);
-  if(fileBusy||pendingRequest)return;
+  if(fileBusy||pendingRequest||$('settingsDialog').hasAttribute('open'))return;
   if(typeof $('help').showModal!=='function'){
-    $('help').toggleAttribute('open');
+    if($('help').hasAttribute('open')){$('help').removeAttribute('open');layoutVideo();}
+    else{if(videoItem){if(videoItem.desktop)videoCommand('videoHide').catch(()=>{});else localVideo.pause();} $('help').setAttribute('open','');}
     $('help').style.cssText='position:fixed;z-index:7;inset:0;margin:auto;height:max-content;';
     return;
   }
   if($('help').open)$('help').close();
-  else $('help').showModal();
+  else {if(videoItem){if(videoItem.desktop)videoCommand('videoHide').catch(()=>{});else localVideo.pause();} $('help').showModal();}
 }
 bind('open',pick);bind('openMore',pick);
-bind('again',()=>pick());
+bind('again',()=>requestFolder('resume'));
 bind('forget',async()=>{nativeRecents('');try{await nativeCall('forget')}catch{}});
 bind('close',closeAlbum);
 bind('prev',()=>step(-1));bind('next',()=>step(1));
 bind('ordered',()=>chooseMode(false));bind('shuffled',()=>chooseMode(true));
+for(const [value,id] of Object.entries(filters))bind(id,()=>chooseFilter(value));
 bind('stripToggle',toggleStrip);bind('rotate',rotate);
 bind('zoomOut',()=>magnify(zoom/1.35));bind('zoomIn',()=>magnify(zoom*1.35));bind('scale',()=>magnify(1));
 bind('full',fullscreen);bind('helpBtn',help);bind('helpClose',help);
@@ -972,10 +1539,14 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Tab')keyboardFocus=true;
   if(order.length && (e.key==='Tab'||onPanel(e.target)))revealPanels();
   if(e.metaKey||e.altKey||e.ctrlKey||e.isComposing)return;
+  if($('settingsDialog').hasAttribute('open')){if(typeof $('settingsDialog').showModal!=='function'&&e.key==='Escape'){e.preventDefault();settingsDialog();}return;}
   if($('help').hasAttribute('open')){if(!window.HTMLDialogElement&&e.key==='Escape')help();return}
   if(e.target.closest?.('input, textarea, [contenteditable="true"]'))return;
   if(e.target===$('delay') && e.code!=='KeyP')return;
   if(fileBusy||pendingRequest){e.preventDefault();return}
+  if(e.repeat && e.target===$('trash') && ['Enter','NumpadEnter','Space'].includes(e.code)){
+    e.preventDefault();return;
+  }
   if(['Backspace','Delete'].includes(e.key)||['Delete','Backspace'].includes(e.code)){
     e.preventDefault();
     if(!e.repeat&&!e.shiftKey&&order.length)fileAction('trash');
@@ -984,19 +1555,19 @@ document.addEventListener('keydown',e=>{
   if(e.key==='?'||e.code==='F1'){e.preventDefault();help();return}
   if(e.code==='KeyO'){e.preventDefault();if(!e.repeat)pick();return}
   if(e.code==='KeyF'){e.preventDefault();if(!e.repeat)fullscreen();return}
-  if(!order.length)return;
-  if(e.code==='KeyP'){e.preventDefault();if(!e.repeat)toggleShow();return}
+  if(!order.length){if(originals.length&&e.code==='Escape'){e.preventDefault();closeAlbum();}return;}
+  if(e.code==='KeyP'){e.preventDefault();if(!e.repeat){if(audioItem)audioAction('audioToggle');else toggleShow()}return}
   if(e.code==='Escape' && playing){e.preventDefault();setPlaying(false);revealPanels();return}
   if(e.repeat && ['KeyS','KeyR','KeyT'].includes(e.code))return;
   switch(e.code){
     case 'ArrowLeft':case 'PageUp':step(-1);break;
     case 'ArrowRight':case 'PageDown':step(1);break;
-    case 'Space':if(e.target instanceof HTMLButtonElement)return;step(1);break;
+    case 'Space':if(e.target instanceof HTMLButtonElement)return;if(audioItem){if(!e.repeat)audioAction('audioToggle');}else if(videoItem){if(!e.repeat)toggleVideo();}else step(1);break;
     case 'Home':go(0);break;
     case 'End':go(order.length-1);break;
     case 'KeyS':chooseMode(!mixed);break;
     case 'KeyR':rotate();break;
-    case 'KeyT':toggleStrip();break;
+    case 'KeyT':if(mediaFilter==='audio')togglePlaylist();else toggleStrip();break;
     case 'Equal':case 'NumpadAdd':magnify(zoom*1.35);break;
     case 'Minus':case 'NumpadSubtract':magnify(zoom/1.35);break;
     case 'Digit0':case 'Numpad0':magnify(1);break;
@@ -1007,7 +1578,7 @@ document.addEventListener('keydown',e=>{
 });
 let amount=0,lastWheel=-200,lastTurn=-300;
 $('viewer').addEventListener('wheel',e=>{
-  if(fileBusy||pendingRequest||!order.length||$('help').open||e.metaKey)return;
+  if(fileBusy||pendingRequest||!order.length||$('help').open||$('settingsDialog').hasAttribute('open')||e.metaKey||e.target?.closest?.('video, #audioSurface'))return;
   e.preventDefault();
   if(e.ctrlKey){magnify(zoom*Math.exp(-e.deltaY*.012));return}
   const now=performance.now();
@@ -1023,7 +1594,7 @@ $('viewer').addEventListener('wheel',e=>{
   }
 },{passive:false});
 stage.addEventListener('pointerdown',e=>{
-  if(e.target.closest('button')||e.button!==0||!e.isPrimary)return;
+  if(e.target.closest('button, video, #videoSurface, #audioSurface')||e.button!==0||!e.isPrimary)return;
   pointer={id:e.pointerId,x:e.clientX,y:e.clientY,dx,dy};
   stage.setPointerCapture(e.pointerId);
   stage.classList.add('drag');
@@ -1041,7 +1612,7 @@ stage.addEventListener('pointerup',e=>{
   if(zoom===1 && Math.abs(x)>55 && Math.abs(x)>1.5*Math.abs(y))step(x<0?1:-1);
 });
 stage.addEventListener('pointercancel',()=>{pointer=null;stage.classList.remove('drag')});
-stage.addEventListener('dblclick',e=>{if(!e.target.closest('button'))magnify(zoom>1?1:2)});
+stage.addEventListener('dblclick',e=>{if(!e.target.closest('button, video, #videoSurface, #audioSurface'))magnify(zoom>1?1:2)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)savePosition();scheduleSlide()});
 window.addEventListener('pagehide',savePosition);
 initDesktop();
