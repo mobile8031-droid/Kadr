@@ -19,7 +19,7 @@
 ## Скачать
 
 - [macOS 12 и новее (Intel и Apple Silicon)](https://github.com/mobile8031-droid/Kadr/releases/download/w2.5/Kadr-2.5-Mac.zip)
-- [Windows 10 и 11 (x64) — тестовая сборка Fix2](https://github.com/mobile8031-droid/Kadr/releases/download/w2.5/Kadr-2.5-Panorama-Fix2.zip)
+- [Windows 10 и 11 (x64) — Панорама Sun](https://github.com/mobile8031-droid/Kadr/releases/download/w2.5-sun/Kadr-2.5-Sun-Windows-Setup.zip)
 
 [Все релизы и архивы](https://github.com/mobile8031-droid/Kadr/releases).
 
