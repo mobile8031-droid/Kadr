@@ -52,6 +52,7 @@ const files=['Лето 11.png','Лето 3.png','Лето 2.png','Лето 1.png
 let album=22, pack=['Папка',files,'',album,true];
 const bridge={async postMessage(args){
   const [cmd,token,id,size]=args;
+  if(cmd==='preload')return null;
   if(cmd==='settingsGet')return ['ru','dark','no','yes'];
   events.push([cmd,id,size]);
   if(cmd==='pending'||cmd==='ready'||cmd==='save'||cmd==='forget')return null;

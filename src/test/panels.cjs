@@ -13,7 +13,8 @@ const {pathToFileURL}=require('node:url');
  await p.addInitScript(()=>{
   let png;
   window.webkit={messageHandlers:{kadr:{async postMessage([cmd]){
-   if(cmd==='settingsGet')return ['ru','dark','no','yes'];
+   if(cmd==='preload')return null;
+  if(cmd==='settingsGet')return ['ru','dark','no','yes'];
    if(cmd==='folder')return ['Альбом',['1.png','2.png','3.png'],'',1,true];
    if(cmd==='read'){
     if(!png){

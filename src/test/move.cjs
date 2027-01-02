@@ -15,7 +15,8 @@ function installBridge(){
   });
   const state=window.mock={moves:[],reads:[],saves:[],deny:true};
   window.webkit={messageHandlers:{kadr:{async postMessage([cmd,token,id,limit]){
-    if(cmd==='settingsGet')return ['ru','dark','no','yes'];
+    if(cmd==='preload')return null;
+  if(cmd==='settingsGet')return ['ru','dark','no','yes'];
     if(cmd==='folder')return ['Album',['a.png','b.png','c.png'],'',1,true];
     if(cmd==='save')state.saves.push(id);
     if(cmd==='read'){

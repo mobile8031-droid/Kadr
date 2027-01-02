@@ -9,7 +9,7 @@ identity = source[source.index("static B sameFile("):source.index("static B unch
 body = source[source.index("static void trash("):source.index("static void dispatch(")]
 assert "question(" not in body and "removeItemAt" not in source
 assert body.count("trashItemAtURL:resultingItemURL:error:") == 1
-assert 'if(trashJob&&!is(cmd,"read")&&!is(cmd,"screen")&&!is(cmd,"videoOpen")&&!is(cmd,"videoClose")&&!is(cmd,"videoLayout")&&!is(cmd,"videoStatus")&&!is(cmd,"audioOpen")&&!is(cmd,"audioClose")&&!is(cmd,"audioStatus"))' in source
+assert 'if(trashJob&&!is(cmd,"read")&&!is(cmd,"activatePreload")&&!is(cmd,"screen")&&!is(cmd,"videoOpen")&&!is(cmd,"videoClose")&&!is(cmd,"videoLayout")&&!is(cmd,"videoStatus")&&!is(cmd,"audioOpen")&&!is(cmd,"audioClose")&&!is(cmd,"audioStatus"))' in source
 assert 'method(c,"finishMove:",finishMove,' in source
 assert 'method(c,"movePhoto:",movePhoto,' in source
 preamble = r"""

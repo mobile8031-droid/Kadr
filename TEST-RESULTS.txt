@@ -1,0 +1,10 @@
+Кадр 2.5 Sun / сборка 19
+ПРОЙДЕНО:
+- src/test/preload.cjs: оба соседа, один фоновый запрос, попадание в кэш, проверка недействительного токена, безопасная Корзина, очистка при закрытии, ограничение памяти (имитация).
+- src/test/interface.cjs, filter.cjs, audio.cjs, video.cjs, settings.cjs, privacy.cjs (имитация WebKit).
+- src/test/trash.py, mute.py (имитация Cocoa).
+- tools/verify.py: x86_64 и arm64 — Mach-O, связки, хеши локальной подписи и ресурсы.
+
+НЕ ПРОВЕРЕНО:
+- Playwright/Chromium: исполняемый файл Chromium отсутствует, поэтому preload-browser.cjs, panels.cjs, move.cjs, video-layout.cjs выполнить не удалось.
+- macOS: запуск, WebKit/AVKit, реальная скорость/расход памяти, подпись средствами Apple и поведение Finder. Локальная подпись без Developer ID и нотариального заверения.

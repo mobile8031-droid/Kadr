@@ -7,6 +7,8 @@ static O paths,descriptionFilter,pendingPaths,folder,sessionName,shownPath,shown
 static W album,remaining,ready,locked,videoIndex;
 // Only the main thread owns pending operations and WebKit reply blocks.
 static O trashJob,trashReply;
+static O preloadStamps;
+static W preloadBusy,preloadSerial;
 static W quitPending;
 static B english, soundOnStart;
 static void replace(O *slot,O obj){
@@ -204,6 +206,7 @@ static void openAlbum(O block,O requested,O start){
     replace(&shownPath,0);
     replace(&shownStamp,0);
     album=album+1;
+    replace(&preloadStamps,0);
     remaining=count(files);
     O pack=list();
     if(root){
@@ -267,6 +270,82 @@ static B sameFile(O now,O stamp){
 }
 static B unchanged(O path){
     return equal(path,shownPath)&&shownStamp&&sameFile(attrs(path),shownStamp);
+}
+// A single background reader never touches the selected file or either player.
+// Its receipt is bound to the exact file identity and album, not merely a name.
+static B preloadSizeOK(O path){
+    O source=CGImageSourceCreateWithURL(url(path),0);
+    if(!source)return 0;
+    O props=CGImageSourceCopyPropertiesAtIndex(source,0,0);
+    W w=value(dict(props,kCGImagePropertyPixelWidth),"unsignedIntegerValue");
+    W h=value(dict(props,kCGImagePropertyPixelHeight),"unsignedIntegerValue");
+    if(props)CFRelease(props);
+    CFRelease(source);
+    // Reject oversized or unknown dimensions before reading/decoding in background.
+    return w&&h&&w<8193&&h<8193&&w*h<28000001;
+}
+static void preloadPhoto(O self,O selector,O task){
+    O pool=get(alloc(cls("NSAutoreleasePool")),"init");
+    O manager=autoObj(get(alloc(cls("NSFileManager")),"init"));
+    O path=at(task,0);
+    O before=two(manager,"attributesOfItemAtPath:error:",path,0);
+    O data=0;
+    W limit=value(at(task,3),"unsignedIntegerValue");
+    if(equal(dict(before,NSFileType),NSFileTypeRegular)&&value(dict(before,NSFileSize),"unsignedIntegerValue")<16777217&&preloadSizeOK(path)){
+        if(limit==8192)data=preview(path,limit);
+        else if(limit==0)data=one(cls("NSData"),"dataWithContentsOfFile:",path);
+    }
+    O result=list();
+    add(result,task);
+    O after=two(manager,"attributesOfItemAtPath:error:",path,0);
+    if(data&&value(data,"length")<16777217&&sameFile(after,before)){
+        add(result,before);
+        add(result,byNumber(data,"base64EncodedStringWithOptions:",0));
+    }
+    msg(void,O,O,B)(self,sel("performSelectorOnMainThread:withObject:waitUntilDone:"),sel("finishPreload:"),result,0);
+    run(pool,"drain");
+}
+static void finishPreload(O self,O selector,O result){
+    preloadBusy=0;
+    O task=at(result,0);
+    O block=at(task,4);
+    W index=value(at(task,2),"unsignedIntegerValue");
+    O path=at(task,0);
+    if(count(result)!=3||value(at(task,1),"unsignedIntegerValue")!=album||index>=count(paths)||!equal(at(paths,index),path)||!sameFile(attrs(path),at(result,1))){
+        cancel(block);return;
+    }
+    if(!preloadStamps)replace(&preloadStamps,list());
+    preloadSerial=preloadSerial+1;
+    O stamp=list();
+    add(stamp,path);add(stamp,at(result,1));add(stamp,number(preloadSerial));
+    add(preloadStamps,stamp);
+    while(count(preloadStamps)>4)setNum(preloadStamps,"removeObjectAtIndex:",0);
+    O pack=list();
+    add(pack,number(preloadSerial));add(pack,at(result,2));reply(block,pack,0);
+}
+static void startPreload(O block,O path,W index,W limit){
+    if(preloadBusy||videoName(nameOf(path))||audioName(nameOf(path))||(limit!=0&&limit!=8192)){cancel(block);return;}
+    preloadBusy=1;
+    O task=list();
+    add(task,path);add(task,number(album));add(task,number(index));add(task,number(limit));
+    O copied=get(block,"copy");
+    add(task,copied);run(copied,"release");
+    put2(delegate,"performSelectorInBackground:withObject:",sel("preloadPhoto:"),task);
+}
+static void activatePreload(O block,O path,W token){
+    W i=0;
+    while(i<count(preloadStamps)){
+        O stamp=at(preloadStamps,i);
+        if(value(at(stamp,2),"unsignedIntegerValue")==token&&equal(at(stamp,0),path)){
+            if(!sameFile(attrs(path),at(stamp,1))){error(block,"CHANGED");return;}
+            stopVideo();stopAudio();
+            replace(&shownPath,path);replace(&shownStamp,at(stamp,1));
+            setNum(preloadStamps,"removeObjectAtIndex:",i);
+            reply(block,boolean(1),0);return;
+        }
+        i=i+1;
+    }
+    error(block,"CHANGED");
 }
 static B question(O heading,O detail,Text proceed){
     O alert=autoObj(get(alloc(cls("NSAlert")),"init"));
@@ -360,7 +439,7 @@ static void dispatch(O args,O block){
     }
     O cmd=at(args,0);
     // A pending move permits image reads but never a second action or a new album.
-    if(trashJob&&!is(cmd,"read")&&!is(cmd,"screen")&&!is(cmd,"videoOpen")&&!is(cmd,"videoClose")&&!is(cmd,"videoLayout")&&!is(cmd,"videoStatus")&&!is(cmd,"audioOpen")&&!is(cmd,"audioClose")&&!is(cmd,"audioStatus")){error(block,"BUSY");return;}
+    if(trashJob&&!is(cmd,"read")&&!is(cmd,"activatePreload")&&!is(cmd,"screen")&&!is(cmd,"videoOpen")&&!is(cmd,"videoClose")&&!is(cmd,"videoLayout")&&!is(cmd,"videoStatus")&&!is(cmd,"audioOpen")&&!is(cmd,"audioClose")&&!is(cmd,"audioStatus")){error(block,"BUSY");return;}
     if(is(cmd,"ready")){
         ready=1;
         clearLegacyHistory();
@@ -377,7 +456,7 @@ static void dispatch(O args,O block){
         english=is(language,"en");soundOnStart=is(muted,"no");
         store(language,"KadrLanguage");store(theme,"KadrTheme");store(confirm,"KadrConfirmTrash");store(muted,"KadrMuted");
         applyAppearance();
-        if(changed){put(window,"setTitle:",str(lang("Кадр 2.5","Kadr 2.5")));menus();}
+        if(changed){put(window,"setTitle:",str(lang("Кадр 2.5 Sun","Kadr 2.5 Sun")));menus();}
         reply(block,preferences(),0);return;
     }
     if(is(cmd,"forget")){forget();cancel(block);return;}
@@ -414,6 +493,12 @@ static void dispatch(O args,O block){
     if(is(cmd,"save")){
         if(folder)replace(&sessionName,nameOf(path));
         cancel(block);return;
+    }
+    if(is(cmd,"preload")&&count(args)==4&&kind(at(args,3),"NSNumber")){
+        startPreload(block,path,index,value(at(args,3),"unsignedIntegerValue"));return;
+    }
+    if(is(cmd,"activatePreload")&&count(args)==4&&kind(at(args,3),"NSNumber")){
+        activatePreload(block,path,value(at(args,3),"unsignedIntegerValue"));return;
     }
     if(is(cmd,"read")&&count(args)==4&&kind(at(args,3),"NSNumber")){
         readPhoto(block,path,value(at(args,3),"unsignedIntegerValue"));return;
@@ -604,6 +689,8 @@ static O delegateClass(void){
     method(c,"applicationDidFinishLaunching:",launch,"v@:@");
     method(c,"applicationShouldTerminate:",shouldQuit,"Q@:@");
     method(c,"movePhoto:",movePhoto,"v@:@");
+    method(c,"preloadPhoto:",preloadPhoto,"v@:@");
+    method(c,"finishPreload:",finishPreload,"v@:@");
     method(c,"finishMove:",finishMove,"v@:@");
     method(c,"audioPlayerDidFinishPlaying:successfully:",finishAudio,"v@:@c");
     method(c,"videoEnded:",videoEnded,"v@:@");
@@ -649,7 +736,7 @@ int main(void){
     delegate=get(alloc(delegateClass()),"init");
     put(app,"setDelegate:",delegate);
     window=makeWindow(alloc(cls("NSWindow")));
-    put(window,"setTitle:",str(lang("Кадр 2.5","Kadr 2.5")));
+    put(window,"setTitle:",str(lang("Кадр 2.5 Sun","Kadr 2.5 Sun")));
     put(window,"setDelegate:",delegate);
     flag(window,"setReleasedWhenClosed:",0);
     flag(window,"setRestorable:",0);

@@ -52,6 +52,7 @@ const files=['Лето 11.png','Лето 3.png','Лето 2.png','Лето 1.png
 let album=22, pack=['Папка',files,'',album,true];
 const bridge={async postMessage(args){
   const [cmd,token,id,size]=args;
+  if(cmd==='preload')return null;
   if(cmd==='settingsGet')return ['ru','dark','no','yes'];
   events.push([cmd,id,size]);
   if(cmd==='ready')return 'Old private folder';
@@ -102,7 +103,8 @@ const check=(file,number)=>{
   assert.equal(ids.resume.hidden,false);
   await execute('initDesktop()');await tick();
   assert.equal(ids.resume.hidden,true);assert.equal(ids.againName.textContent,'');
-  assert.match(html,/<svg class="logo" viewBox="0 0 200 200"[^>]*><rect[^>]*fill="#b9bbbf"/);
+  assert.match(html,/<svg class="logo"[^>]*>[\s\S]*?id="logo-sun"[\s\S]*?#fb2025/);
+  assert.match(html,/<svg class="landscape"[^>]*>[\s\S]*?id="landscape-sun"/);
   assert.match(html,/#again\{[^}]*color:var\(--ink\)/);
   assert.match(html,/\.primary\{[^}]*box-shadow:inset 0 0 0 1px var\(--outline\)/);
   console.log('PASS session-only resume, legacy history ignored, forget, clean restart, theme and brand tokens');
