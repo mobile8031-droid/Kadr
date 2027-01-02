@@ -2,9 +2,9 @@
 
 Просмотрщик фотографий, видео и аудио для macOS и Windows. Файлы остаются на вашем компьютере.
 
-![Стартовый экран Kadr 2.5 с кнопкой «Открыть папку»](docs/kadr-2.5-macos.webp)
+<img width="1094" height="754" alt="Kadr 2.5 — Панорама Sun" src="https://github.com/user-attachments/assets/335d0e94-eb6f-4c40-b189-31a646115b15" />
 
-*Стартовый экран Kadr 2.5 «Панорама» на macOS.*
+*Стартовый экран Kadr 2.5 «Панорама Sun» на macOS.*
 
 ## Что нового в Kadr 2.5 — «Панорама Sun»
 
